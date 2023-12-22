@@ -119,7 +119,7 @@ public class XmlTreeBuilder extends TreeBuilder {
 
         for (int pos = stack.size() -1; pos >= 0; pos--) {
             Element next = stack.get(pos);
-            if (next.nodeName().equals(elName)) {
+            if (next.nodeName().equals(elName.toLowerCase())) {
                 firstFound = next;
                 break;
             }

@@ -32,6 +32,18 @@ import static org.junit.Assert.assertTrue;
  @author Jonathan Hedley, jonathan@hedley.net */
 public class HtmlParserTest {
 
+    @Test public void test() {
+        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
+        Document document = Jsoup.parse("<div>test</DIV><p></p>", "", parser);
+        assertEquals("<div>\n test\n</div>\n<p></p>", document.toString()); // fail -> toString() = "<div>\n test\n <p></p>\n</div>"
+    }
+
+    @Test public void test1() {
+        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
+        Document document = Jsoup.parse("<DIV>test</div><p></p>", "", parser);
+        assertEquals("<div>\n test\n</div>\n<p></p>", document.toString()); // pass
+    }
+
     @Test public void parsesSimpleDocument() {
         String html = "<html><head><title>First!</title></head><body><p>First post! <img src=\"foo.png\" /></p></body></html>";
         Document doc = Jsoup.parse(html);
