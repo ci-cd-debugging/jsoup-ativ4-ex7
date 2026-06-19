@@ -1,0 +1,142 @@
+2026-06-19 07:41:42.036 [info] [GitExtensionServiceImpl] Initializing Git extension service.
+2026-06-19 07:41:42.036 [info] [GitExtensionServiceImpl] Successfully activated the vscode.git extension.
+2026-06-19 07:41:42.036 [info] [GitExtensionServiceImpl] Enablement state of the vscode.git extension: true.
+2026-06-19 07:41:42.036 [info] [GitExtensionServiceImpl] Successfully registered Git commit message provider.
+2026-06-19 07:41:42.506 [info] ConversationFeature: Waiting for copilot token or BYOK model to activate conversation feature
+2026-06-19 07:41:43.480 [info] Logged in as ericksonlbs
+2026-06-19 07:41:43.486 [info] Can't use the Electron fetcher in this environment.
+2026-06-19 07:41:43.486 [info] Using the Node fetch fetcher.
+2026-06-19 07:41:43.617 [info] [CopilotCLI] OpenTelemetry enabled: exporter=file, source=github.copilot
+2026-06-19 07:41:44.221 [info] [CopilotCLIChatSessionContentProvider] listSessions took 902.346587ms
+2026-06-19 07:41:44.360 [info] [CopilotCLI] MCP server started. Lock file: /home/erickson/.copilot/ide/5523b0a3-e616-4eea-9167-867933ecde62.lock
+2026-06-19 07:41:44.360 [info] [CopilotCLI] Server URI: unix:/tmp/mcp-HPeKQf/mcp.sock#%2Fmcp
+2026-06-19 07:41:44.801 [info] Got Copilot token for ericksonlbs
+2026-06-19 07:41:44.801 [info] Copilot Chat: 0.53.0, VS Code: 1.125.0
+2026-06-19 07:41:44.823 [info] [context keys] Setting context key: github.copilot-chat.activated
+2026-06-19 07:41:44.824 [info] activationBlocker from 'languageModelAccess' took for 2385ms
+2026-06-19 07:41:46.252 [info] AuthenticationService: firing onDidAuthenticationChange from handleAuthChangeEvent. Has token: true
+2026-06-19 07:41:46.252 [info] copilot token sku: monthly_subscriber_quota
+2026-06-19 07:41:46.252 [info] ConversationFeature: Activating contributions
+2026-06-19 07:41:46.252 [info] GitHub.vscode-pull-request-github extension is not yet activated.
+2026-06-19 07:41:46.273 [info] Registering default platform agent...
+2026-06-19 07:41:46.279 [info] BYOK: registered 9 provider(s): ollama, anthropic, gemini, xai, openai, openrouter, azure, customoai, customendpoint
+2026-06-19 07:41:46.279 [info] BYOK: fetching known models list
+2026-06-19 07:41:46.279 [info] activationBlocker from 'conversationFeature' took for 3106ms
+2026-06-19 07:41:46.295 [info] GithubAvailableEmbeddingTypesManager: Got embeddings. Primary: metis-1024-I16-Binary. Deprecated: 
+2026-06-19 07:41:46.300 [info] WorkspaceChunkSearchService: using embedding type metis-1024-I16-Binary
+2026-06-19 07:41:46.679 [info] [CopilotCLIChatSessionContentProvider] listSessions took 210.57192099999884ms
+2026-06-19 07:41:46.822 [info] [CopilotCLIChatSessionContentProvider] listSessions took 60.96209599999929ms
+2026-06-19 07:41:46.923 [info] Fetched model metadata in 4460ms cef74001-1866-4005-8f30-61f5543670e8
+2026-06-19 07:41:47.008 [info] Latest entry: ccreq:latest.copilotmd
+2026-06-19 07:41:47.010 [info] ccreq:e9f7ca14.copilotmd | markdown
+2026-06-19 07:41:47.122 [info] BYOK: Copilot Chat known models list fetched successfully.
+2026-06-19 07:41:47.362 [info] ConversationFeature: BYOK models available
+2026-06-19 07:41:47.362 [info] copilot token sku: monthly_subscriber_quota
+2026-06-19 07:41:47.843 [error] Failed to create database. Falling back to in-memory db: Error: unable to open database file
+2026-06-19 07:41:56.283 [info] [CopilotCLIChatSessionContentProvider] listSessions took 27.35476700000072ms
+2026-06-19 07:42:25.373 [info] [CopilotCLIChatSessionContentProvider] listSessions took 14.02198999999382ms
+2026-06-19 07:43:10.810 [info] [CopilotCLIChatSessionContentProvider] listSessions took 16.20319100000779ms
+2026-06-19 07:43:48.890 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:43:48.896 [info] request done: requestId: [b505b5e5-1ccb-41c7-bc21-a504d0eff407] model deployment ID: []
+2026-06-19 07:43:48.898 [info] ccreq:3fbffb69.copilotmd | success | gpt-4o-mini-2024-07-18 | 1176ms | [title]
+2026-06-19 07:43:49.207 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:43:49.210 [info] request done: requestId: [1ef05407-3326-4d65-99a5-a07f3b33a743] model deployment ID: []
+2026-06-19 07:43:49.211 [info] ccreq:8c84a10c.copilotmd | success | gpt-4o-mini-2024-07-18 | 1418ms | [progressMessages]
+2026-06-19 07:43:49.425 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:43:49.428 [info] request done: requestId: [72cde6f3-8fc4-4feb-8fb7-b16d96017ee0] model deployment ID: []
+2026-06-19 07:43:49.429 [info] ccreq:a935774e.copilotmd | success | gpt-4o-mini-2024-07-18 | 1566ms | [progressMessages]
+2026-06-19 07:43:55.022 [info] ccreq:0f161a82.copilotmd | success | gpt-5-mini | 6237ms | [panel/editAgent]
+2026-06-19 07:43:56.284 [info] ccreq:4143b83d.copilotmd | success | gpt-5-mini | 1008ms | [panel/editAgent]
+2026-06-19 07:43:56.722 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:43:56.729 [info] request done: requestId: [f795b60a-5d52-4cda-b225-063824d1913b] model deployment ID: []
+2026-06-19 07:43:56.732 [info] ccreq:81255f81.copilotmd | success | gpt-4o-mini-2024-07-18 | 697ms | [copilotLanguageModelWrapper]
+2026-06-19 07:44:00.367 [info] GithubAvailableEmbeddingTypesManager: Got embeddings. Primary: metis-1024-I16-Binary. Deprecated: 
+2026-06-19 07:44:09.084 [info] ccreq:3e9cdb2c.copilotmd | success | gpt-5-mini | 7766ms | [panel/editAgent]
+2026-06-19 07:44:09.140 [warning] Error compiling input schema for tool run_in_terminal: Error: strict mode: unknown keyword: "enumDescriptions"
+2026-06-19 07:44:16.449 [info] [CopilotCLIChatSessionContentProvider] listSessions took 15.089961999998195ms
+2026-06-19 07:45:14.109 [info] ccreq:5dd01a77.copilotmd | success | gpt-5-mini | 1512ms | [panel/editAgent]
+2026-06-19 07:45:19.062 [info] ccreq:1257daf5.copilotmd | success | gpt-5-mini | 1443ms | [panel/editAgent]
+2026-06-19 07:45:19.311 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:45:19.316 [info] request done: requestId: [0e611e42-c983-4888-a6e0-5ba3bc027cb4] model deployment ID: []
+2026-06-19 07:45:19.318 [info] ccreq:d0ab753a.copilotmd | success | gpt-4o-mini-2024-07-18 | 702ms | [copilotLanguageModelWrapper]
+2026-06-19 07:45:23.086 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:45:23.099 [info] request done: requestId: [9555d49d-0622-421d-8b4e-81d3138044fd] model deployment ID: []
+2026-06-19 07:45:23.101 [info] ccreq:390d12a2.copilotmd | success | gpt-4o-mini-2024-07-18 | 719ms | [copilotLanguageModelWrapper]
+2026-06-19 07:45:23.699 [info] ccreq:abc81a10.copilotmd | success | gpt-5-mini | 4254ms | [panel/editAgent]
+2026-06-19 07:45:23.847 [error] Error from tool apply_patch with args {"input":"*** Begin Patch\n*** Add File: src/test/java/org/jsoup/parser/ParseSettingsHtmlDefaultXmlParserTest.java\n+package org.jsoup.parser;\n+\n+import org.jsoup.Jsoup;\n+import org.jsoup.nodes.Document;\n+import org.junit.Test;\n+\n+import static org.junit.Assert.assertEquals;\n+\n+public class ParseSettingsHtmlDefaultXmlParserTest {\n+\n+    @Test\n+    public void testClosingTagCaseMismatch1() {\n+        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);\n+        Document document = Jsoup.parse(\"<div>test</DIV><p></p>\", \"\", parser);\n+        assertEquals(\"<div>\\n test\\n</div>\\n<p></p>\", document.toString());\n+    }\n+\n+    @Test\n+    public void testClosingTagCaseMismatch2() {\n+        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);\n+        Document document = Jsoup.parse(\"<DIV>test</div><p></p>\", \"\", parser);\n+        assertEquals(\"<div>\\n test\\n</div>\\n<p></p>\", document.toString());\n+    }\n+}\n+\n*** End Patch","explanation":"Add test reproducing the issue: xmlParser with ParseSettings.htmlDefault and mismatched tag-case inputs"}: Invalid input path: src/test/java/org/jsoup/parser/ParseSettingsHtmlDefaultXmlParserTest.java. Be sure to use an absolute path.: Error: Invalid input path: src/test/java/org/jsoup/parser/ParseSettingsHtmlDefaultXmlParserTest.java. Be sure to use an absolute path.
+	at Tc (/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/dist/extension.js:2046:1980)
+	at /home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/dist/extension.js:2141:9822
+	at Array.map (<anonymous>)
+	at eke.generatePatchConfirmationDetails (/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/dist/extension.js:2141:9797)
+	at async _C (/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/dist/extension.js:2059:694)
+	at async Ak.$prepareToolInvocation (file:///home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/out/vs/workbench/api/node/extensionHostProcess.js:655:5297)
+2026-06-19 07:45:26.969 [info] ccreq:fb418957.copilotmd | success | gpt-5-mini | 3054ms | [panel/editAgent]
+2026-06-19 07:45:27.600 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:45:27.609 [info] request done: requestId: [3dc2cfed-5a7e-4b73-bf7b-715b5a6a776a] model deployment ID: []
+2026-06-19 07:45:27.615 [info] ccreq:cda4364f.copilotmd | success | gpt-4o-mini-2024-07-18 | 727ms | [copilotLanguageModelWrapper]
+2026-06-19 07:45:29.346 [info] ccreq:e2623562.copilotmd | success | gpt-5-mini | 1882ms | [panel/editAgent]
+2026-06-19 07:46:17.674 [info] ccreq:c2bbf6fd.copilotmd | success | gpt-5-mini | 1670ms | [panel/editAgent]
+2026-06-19 07:46:20.794 [info] ccreq:67d63a3a.copilotmd | success | gpt-5-mini | 2752ms | [panel/editAgent]
+2026-06-19 07:46:22.376 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:46:22.380 [info] request done: requestId: [0e050f05-06b9-41d3-8e18-91d75446987d] model deployment ID: []
+2026-06-19 07:46:22.381 [info] ccreq:bd91911e.copilotmd | success | gpt-4o-mini-2024-07-18 | 1117ms | [copilotLanguageModelWrapper]
+2026-06-19 07:46:28.250 [info] ccreq:8a85ad28.copilotmd | success | gpt-5-mini | 6278ms | [panel/editAgent]
+2026-06-19 07:46:29.364 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:46:29.383 [info] request done: requestId: [d672c49e-d163-4d7c-8539-40f545fecbd6] model deployment ID: []
+2026-06-19 07:46:29.395 [info] ccreq:f4be56ec.copilotmd | success | gpt-4o-mini-2024-07-18 | 789ms | [copilotLanguageModelWrapper]
+2026-06-19 07:46:31.515 [info] ccreq:e1c3e652.copilotmd | success | gpt-5-mini | 2400ms | [panel/editAgent]
+2026-06-19 07:46:32.394 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:46:32.400 [info] request done: requestId: [10151d9b-962c-432e-a303-e7e6689cde8e] model deployment ID: []
+2026-06-19 07:46:32.403 [info] ccreq:96f8d64a.copilotmd | success | gpt-4o-mini-2024-07-18 | 744ms | [copilotLanguageModelWrapper]
+2026-06-19 07:46:34.798 [info] ccreq:c79c89c6.copilotmd | success | gpt-5-mini | 2583ms | [panel/editAgent]
+2026-06-19 07:46:35.093 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:46:35.095 [info] request done: requestId: [6c309b8b-5b7b-4e95-ab8d-97963b94f10e] model deployment ID: []
+2026-06-19 07:46:35.096 [info] ccreq:f7ec3e61.copilotmd | success | gpt-4o-mini-2024-07-18 | 685ms | [copilotLanguageModelWrapper]
+2026-06-19 07:46:36.466 [info] ccreq:ad0b577e.copilotmd | success | gpt-5-mini | 1276ms | [panel/editAgent]
+2026-06-19 07:46:38.154 [info] ccreq:8d86d0cb.copilotmd | success | gpt-5-mini | 1267ms | [panel/editAgent]
+2026-06-19 07:46:40.334 [info] ccreq:b71b83cf.copilotmd | success | gpt-5-mini | 1741ms | [panel/editAgent]
+2026-06-19 07:46:43.200 [info] ccreq:899723d6.copilotmd | success | gpt-5-mini | 2431ms | [panel/editAgent]
+2026-06-19 07:46:47.924 [info] ccreq:4f0afe65.copilotmd | success | gpt-5-mini | 4363ms | [panel/editAgent]
+2026-06-19 07:46:49.666 [info] ccreq:9bc8326a.copilotmd | success | gpt-5-mini | 1340ms | [panel/editAgent]
+2026-06-19 07:46:53.448 [info] ccreq:6c3a40b1.copilotmd | success | gpt-5-mini | 3282ms | [panel/editAgent]
+2026-06-19 07:46:59.687 [info] ccreq:153d4462.copilotmd | success | gpt-5-mini | 5823ms | [panel/editAgent]
+2026-06-19 07:47:07.189 [info] ccreq:0626e498.copilotmd | success | gpt-5-mini | 3366ms | [panel/editAgent]
+2026-06-19 07:47:07.386 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:47:07.389 [info] request done: requestId: [c2795eb0-e414-4a4c-81ad-9c8bb2fae133] model deployment ID: []
+2026-06-19 07:47:07.391 [info] ccreq:28536ea2.copilotmd | success | gpt-4o-mini-2024-07-18 | 916ms | [copilotLanguageModelWrapper]
+2026-06-19 07:47:11.779 [info] ccreq:10635847.copilotmd | success | gpt-5-mini | 1475ms | [panel/editAgent]
+2026-06-19 07:47:28.416 [info] [CopilotCLIChatSessionContentProvider] listSessions took 40.491171000001486ms
+2026-06-19 07:48:01.137 [info] ccreq:87cd658f.copilotmd | success | gpt-5-mini | 6404ms | [panel/editAgent]
+2026-06-19 07:48:02.234 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:48:02.237 [info] request done: requestId: [c1c238e8-ab78-40df-86b8-d7d5206e8bbb] model deployment ID: []
+2026-06-19 07:48:02.238 [info] ccreq:b6cd7fab.copilotmd | success | gpt-4o-mini-2024-07-18 | 838ms | [copilotLanguageModelWrapper]
+2026-06-19 07:49:07.458 [info] ccreq:cdeb5561.copilotmd | success | gpt-5-mini | 1656ms | [panel/editAgent]
+2026-06-19 07:49:15.937 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:49:15.941 [info] request done: requestId: [905c91f1-5477-483e-8e34-89838034d385] model deployment ID: []
+2026-06-19 07:49:15.943 [info] ccreq:d67f230e.copilotmd | success | gpt-4o-mini-2024-07-18 | 736ms | [copilotLanguageModelWrapper]
+2026-06-19 07:49:18.356 [info] ccreq:8c97d6e3.copilotmd | success | gpt-5-mini | 10531ms | [panel/editAgent]
+2026-06-19 07:49:23.812 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:49:23.821 [info] request done: requestId: [ecfd2c9a-f4f1-4e6e-90cd-6fb20e527d4a] model deployment ID: []
+2026-06-19 07:49:23.823 [info] ccreq:041bfd9a.copilotmd | success | gpt-4o-mini-2024-07-18 | 3915ms | [copilotLanguageModelWrapper]
+2026-06-19 07:49:23.988 [info] ccreq:19832df4.copilotmd | success | gpt-5-mini | 4922ms | [panel/editAgent]
+2026-06-19 07:49:26.324 [info] ccreq:aecc52d0.copilotmd | success | gpt-5-mini | 1827ms | [panel/editAgent]
+2026-06-19 07:49:26.390 [info] message 0 returned. finish reason: [stop]
+2026-06-19 07:49:26.394 [info] request done: requestId: [2aba1f0b-8549-46fa-8fdb-07a0a41d7dec] model deployment ID: []
+2026-06-19 07:49:26.396 [info] ccreq:8f45d34f.copilotmd | success | gpt-4o-mini-2024-07-18 | 1089ms | [copilotLanguageModelWrapper]
+2026-06-19 07:49:27.664 [info] [ToolCallingLoop] Stop hook result: shouldContinue=false, reasons=undefined
+2026-06-19 07:50:57.702 [info] ccreq:3a9e041c.copilotmd | success | gpt-5-mini | 93150ms | [summarizeConversationHistory]
+2026-06-19 07:53:05.059 [info] [CopilotCLIChatSessionContentProvider] listSessions took 22.547754999948665ms
+2026-06-19 07:53:13.544 [info] ccreq:16e7577b.copilotmd | markdown
+2026-06-19 07:53:13.544 [info] ccreq:c47745df.copilotmd | markdown
+2026-06-19 07:53:13.571 [warning] [relatedFiles] unknown language log
+2026-06-19 07:53:14.511 [info] [fetchCompletions] Request 193609e1-1e2e-4cbf-bad8-babe00a30155 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 886.4053970000241ms
+2026-06-19 07:53:14.739 [info] ccreq:b489fd32.copilotmd | markdown
+2026-06-19 07:53:15.766 [info] [fetchCompletions] Request 025461c6-177f-4766-8f26-e86cb27dd704 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 965.031973999925ms
+2026-06-19 07:53:15.888 [info] ccreq:676b2782.copilotmd | markdown
+2026-06-19 07:55:02.702 [info] ccreq:ea31796f.copilotmd | markdown
+2026-06-19 07:55:02.702 [info] ccreq:f65f48e6.copilotmd | markdown
+2026-06-19 07:55:03.796 [info] [fetchCompletions] Request 3860cf36-197b-4250-9625-8ef9e435fd2e at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 1066.0625430000946ms
+2026-06-19 07:55:04.500 [info] ccreq:4d31e08c.copilotmd | markdown
+2026-06-19 07:55:04.966 [info] [fetchCompletions] Request cf93470d-b893-4ea4-83d7-603a280dc9a6 at <https://proxy.individual.githubcopilot.com/v1/engines/gpt-41-copilot/completions> finished with 200 status after 362.4445350000169ms
+2026-06-19 07:55:05.103 [info] ccreq:266b84c7.copilotmd | markdown
+2026-06-19 07:55:51.053 [info] [CopilotCLIChatSessionContentProvider] listSessions took 15.47363999998197ms
