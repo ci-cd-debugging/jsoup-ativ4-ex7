@@ -1,0 +1,2648 @@
+> 🚨 Note: This log may contain personal information such as the contents of your files or terminal output. Please review the contents carefully before sharing.
+# panel/editAgent - c7182200
+
+- [Request Messages](#request-messages)
+  - [System](#system)
+  - [User](#user)
+- [Response](#response)
+
+## Metadata
+<pre><code>
+requestType      : ChatResponses
+model            : gpt-5-mini
+maxPromptTokens  : 127997
+maxResponseTokens: 64000
+location         : 7
+otherOptions     : {"stream":true,"store":false}
+reasoning        : {"effort":"medium","summary":"detailed"}
+intent           : undefined
+startTime        : 2026-06-19T11:09:26.719Z
+endTime          : 2026-06-19T11:09:28.929Z
+duration         : 2210ms
+ourRequestId     : e6939482-e4f7-4ccd-9784-424f53fbaa98
+lastResponseId   : /lFBuuHamZ3u0EsuBHkRMX3wyvNwVOY0JO8JsfPUJuJPtZbQRRTvwwUe/UF27+os0E9xVD5QwweuVIClXwiCIHeOsuUMA3IjVDRIOuN2j/6x0IOc5YOISVZ0bY2R6woOVwIPSPMIIPj7V1PVYutReVwlloM5JkrUerAx5wsqEzjZcRenXPoHPJMoIuQoTTR1Dipj8ie7A8M3STFHWevAr32/tffRdK3ThTQ9p7Mw3ZBf/LWOF5z/UqpQ1vEau+o34JaiLDS04rcxBxuG+WXmUCluVr0N9RQX6fRYPBXjEI3XrSc9RaFdlGbZpkghnfiaoDVBZH9xCn3Td7bMTFhUW1nSnAivLHzO6NS10M9J4IjbpkCf4z8KrNDnUT03nX7qmw10tVidbkWReOXSybmrhU8Ut33l7Us4f+borMoQoh2UZyJVdQWG25OjXmGL3CCkg3dVCR23yVqvK1jEwg3xBGOIZLqFMn345e3l6TGcJmA= using gpt-5-mini
+requestId        : e6939482-e4f7-4ccd-9784-424f53fbaa98
+serverRequestId  : e6939482-e4f7-4ccd-9784-424f53fbaa98
+timeToFirstToken : 1142ms
+resolved model   : gpt-5-mini
+usage            : {"prompt_tokens":28973,"completion_tokens":53,"total_tokens":29026,"prompt_tokens_details":{"cached_tokens":28800},"completion_tokens_details":{"reasoning_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"copilot_usage":{"token_details":[{"batch_size":1000000,"cost_per_batch":25000000000,"token_count":173,"token_type":"input"},{"batch_size":1000000,"cost_per_batch":2500000000,"token_count":28800,"token_type":"cache_read"},{"batch_size":1000000,"cost_per_batch":200000000000,"token_count":53,"token_type":"output"}],"total_nano_aiu":86925000}}
+copilotUsage    : 0.09 AIC (86925000 nano-AIU)
+<details>
+<summary>tools (32)     : apply_patch, create_directory, create_file, create_new_jupyter_notebook, edit_notebook_file, fetch_webpage, file_search, grep_search, get_errors, copilot_getNotebookSummary, list_dir, read_file, read_notebook_cell_output, run_notebook_cell, semantic_search, session_store_sql, view_image, vscode_askQuestions, vscode_listCodeUsages, vscode_renameSymbol, create_and_run_task, get_task_output, get_terminal_output, kill_terminal, manage_todo_list, run_in_terminal, runSubagent, runTests, send_to_terminal, terminal_last_command, terminal_selection, testFailure</summary>[
+    {
+        "name": "apply_patch",
+        "description": "Edit text files. Do not use this tool to edit Jupyter notebooks. `apply_patch` allows you to execute a diff/patch against a text file, but the format of the diff specification is unique to this task, so pay careful attention to these instructions. To use the `apply_patch` command, you should pass a message of the following structure as \"input\":\n\n*** Begin Patch\n[YOUR_PATCH]\n*** End Patch\n\nWhere [YOUR_PATCH] is the actual content of your patch, specified in the following V4A diff format.\n\n*** [ACTION] File: [/absolute/path/to/file] -> ACTION can be one of Add, Update, or Delete.\nAn example of a message that you might pass as \"input\" to this function, in order to apply a patch, is shown below.\n\n*** Begin Patch\n*** Update File: /Users/someone/pygorithm/searching/binary_search.py\n@@class BaseClass\n@@    def search():\n-        pass\n+        raise NotImplementedError()\n\n@@class Subclass\n@@    def search():\n-        pass\n+        raise NotImplementedError()\n\n*** End Patch\nDo not use line numbers in this diff format.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "input": {
+                    "type": "string",
+                    "description": "The edit patch to apply."
+                },
+                "explanation": {
+                    "type": "string",
+                    "description": "A short description of what the tool call is aiming to achieve."
+                }
+            },
+            "required": [
+                "input",
+                "explanation"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "create_directory",
+        "description": "Create a new directory structure in the workspace. Will recursively create all directories in the path, like mkdir -p. You do not need to use this tool before using create_file, that tool will automatically create the needed directories.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "dirPath": {
+                    "type": "string",
+                    "description": "The absolute path to the directory to create."
+                }
+            },
+            "required": [
+                "dirPath"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "create_file",
+        "description": "This is a tool for creating a new file in the workspace. The file will be created with the specified content. The directory will be created if it does not already exist. Never use this tool to edit a file that already exists.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "type": "string",
+                    "description": "The absolute path to the file to create."
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The content to write to the file."
+                }
+            },
+            "required": [
+                "filePath",
+                "content"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "create_new_jupyter_notebook",
+        "description": "Generates a new Jupyter Notebook (.ipynb) in VS Code. Jupyter Notebooks are interactive documents commonly used for data exploration, analysis, visualization, and combining code with narrative text. Prefer creating plain Python files or similar unless a user explicitly requests creating a new Jupyter Notebook or already has a Jupyter Notebook opened or exists in the workspace.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "The query to use to generate the jupyter notebook. This should be a clear and concise description of the notebook the user wants to create."
+                }
+            },
+            "required": [
+                "query"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "edit_notebook_file",
+        "description": "This is a tool for editing an existing Notebook file in the workspace. Generate the \"explanation\" property first.\nThe system is very smart and can understand how to apply your edits to the notebooks.\nWhen updating the content of an existing cell, ensure newCode preserves whitespace and indentation exactly and does NOT include any code markers such as (...existing code...).",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "type": "string",
+                    "description": "An absolute path to the notebook file to edit, or the URI of a untitled, not yet named, file, such as `untitled:Untitled-1."
+                },
+                "cellId": {
+                    "type": "string",
+                    "description": "Id of the cell that needs to be deleted or edited. Use the value `TOP`, `BOTTOM` when inserting a cell at the top or bottom of the notebook, else provide the id of the cell after which a new cell is to be inserted. Remember, if a cellId is provided and editType=insert, then a cell will be inserted after the cell with the provided cellId."
+                },
+                "newCode": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "description": "The code for the new or existing cell to be edited. Code should not be wrapped within <VSCode.Cell> tags. Do NOT include code markers such as (...existing code...) to indicate existing code."
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "description": "The code for the new or existing cell to be edited. Code should not be wrapped within <VSCode.Cell> tags"
+                            }
+                        }
+                    ]
+                },
+                "language": {
+                    "type": "string",
+                    "description": "The language of the cell. `markdown`, `python`, `javascript`, `julia`, etc."
+                },
+                "editType": {
+                    "type": "string",
+                    "enum": [
+                        "insert",
+                        "delete",
+                        "edit"
+                    ],
+                    "description": "The operation peformed on the cell, whether `insert`, `delete` or `edit`.\nUse the `editType` field to specify the operation: `insert` to add a new cell, `edit` to modify an existing cell's content, and `delete` to remove a cell."
+                }
+            },
+            "required": [
+                "filePath",
+                "editType",
+                "cellId"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "fetch_webpage",
+        "description": "Fetches the main content from a web page. This tool is useful for summarizing or analyzing the content of a webpage. You should use this tool when you think the user is looking for information from a specific webpage.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "urls": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "An array of URLs to fetch content from."
+                },
+                "query": {
+                    "type": "string",
+                    "description": "The query to search for in the web page's content. This should be a clear and concise description of the content you want to find."
+                }
+            },
+            "required": [
+                "urls",
+                "query"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "file_search",
+        "description": "Search for files in the workspace by glob pattern. This only returns the paths of matching files. Use this tool when you know the exact filename pattern of the files you're searching for. Glob patterns match from the root of the workspace folder. Examples:\n- **/*.{js,ts} to match all js/ts files in the workspace.\n- src/** to match all files under the top-level src folder.\n- **/foo/**/*.js to match all js files under any foo folder in the workspace.\n\nIn a multi-root workspace, you can scope the search to a specific workspace folder by using the absolute path to the folder as the query, e.g. /path/to/folder/**/*.ts.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Search for files with names or paths matching this glob pattern. Can also be an absolute path to a workspace folder to scope the search in a multi-root workspace."
+                },
+                "maxResults": {
+                    "type": "number",
+                    "description": "The maximum number of results to return. Do not use this unless necessary, it can slow things down. By default, only some matches are returned. If you use this and don't see what you're looking for, you can try again with a more specific query or a larger maxResults."
+                }
+            },
+            "required": [
+                "query"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "grep_search",
+        "description": "Do a fast text search in the workspace. Use this tool when you want to search with an exact string or regex. If you are not sure what words will appear in the workspace, prefer using regex patterns with alternation (|) or character classes to search for multiple potential words at once instead of making separate searches. For example, use 'function|method|procedure' to look for all of those words at once. Use includePattern to search within files matching a specific pattern, or in a specific file, using a relative path. Use 'includeIgnoredFiles' to include files normally ignored by .gitignore, other ignore files, and `files.exclude` and `search.exclude` settings. Warning: using this may cause the search to be slower, only set it when you want to search in ignored folders like node_modules or build outputs. Use this tool when you want to see an overview of a particular file, instead of using read_file many times to look for code within a file.\n\nIn a multi-root workspace, you can scope the search to a specific workspace folder by using the absolute path to the folder as the includePattern, e.g. /path/to/folder.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "The pattern to search for in files in the workspace. Use regex with alternation (e.g., 'word1|word2|word3') or character classes to find multiple potential words in a single search. Be sure to set the isRegexp property properly to declare whether it's a regex or plain text pattern. Is case-insensitive."
+                },
+                "isRegexp": {
+                    "type": "boolean",
+                    "description": "Whether the pattern is a regex."
+                },
+                "includePattern": {
+                    "type": "string",
+                    "description": "Search files matching this glob pattern. Will be applied to the relative path of files within the workspace. To search recursively inside a folder, use a proper glob pattern like \"src/folder/**\". Do not use | in includePattern. Can also be an absolute path to a workspace folder to scope the search in a multi-root workspace."
+                },
+                "maxResults": {
+                    "type": "number",
+                    "description": "The maximum number of results to return. Do not use this unless necessary, it can slow things down. By default, only some matches are returned. If you use this and don't see what you're looking for, you can try again with a more specific query or a larger maxResults."
+                },
+                "includeIgnoredFiles": {
+                    "type": "boolean",
+                    "description": "Whether to include files that would normally be ignored according to .gitignore, other ignore files and `files.exclude` and `search.exclude` settings. Warning: using this may cause the search to be slower. Only set it when you want to search in ignored folders like node_modules or build outputs."
+                }
+            },
+            "required": [
+                "query",
+                "isRegexp"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "get_errors",
+        "description": "Get any compile or lint errors in a specific file or across all files. If the user mentions errors or problems in a file, they may be referring to these. Use the tool to see the same errors that the user is seeing. If the user asks you to analyze all errors, or does not specify a file, use this tool to gather errors for all files. Also use this tool after editing a file to validate the change.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePaths": {
+                    "description": "The absolute paths to the files or folders to check for errors. Omit 'filePaths' when retrieving all errors.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "copilot_getNotebookSummary",
+        "description": "This is a tool returns the list of the Notebook cells along with the id, cell types, line ranges, language, execution information and output mime types for each cell. This is useful to get Cell Ids when executing a notebook or determine what cells have been executed and what order, or what cells have outputs. If required to read contents of a cell use this to determine the line range of a cells, and then use read_file tool to read a specific line range. Requery this tool if the contents of the notebook change.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "type": "string",
+                    "description": "An absolute path to the notebook file with the cell to run, or the URI of a untitled, not yet named, file, such as `untitled:Untitled-1.ipynb"
+                }
+            },
+            "required": [
+                "filePath"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "list_dir",
+        "description": "List the contents of a directory. Result will have the name of the child. If the name ends in /, it's a folder, otherwise a file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "description": "The absolute path to the directory to list."
+                }
+            },
+            "required": [
+                "path"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "read_file",
+        "description": "Read the contents of a file.\n\nYou must specify the line range you're interested in. Line numbers are 1-indexed. If the file contents returned are insufficient for your task, you may call this tool again to retrieve more content. Prefer reading larger ranges over doing many small reads. Binary files use startLine/endLine as byte offsets.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "description": "The absolute path of the file to read.",
+                    "type": "string"
+                },
+                "startLine": {
+                    "type": "number",
+                    "description": "The line number to start reading from, 1-based."
+                },
+                "endLine": {
+                    "type": "number",
+                    "description": "The inclusive line number to end reading at, 1-based."
+                }
+            },
+            "required": [
+                "filePath",
+                "startLine",
+                "endLine"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "read_notebook_cell_output",
+        "description": "This tool will retrieve the output for a notebook cell from its most recent execution or restored from disk. The cell may have output even when it has not been run in the current kernel session. This tool has a higher token limit for output length than the runNotebookCell tool.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "type": "string",
+                    "description": "An absolute path to the notebook file with the cell to run, or the URI of a untitled, not yet named, file, such as `untitled:Untitled-1.ipynb"
+                },
+                "cellId": {
+                    "type": "string",
+                    "description": "The ID of the cell for which output should be retrieved."
+                }
+            },
+            "required": [
+                "filePath",
+                "cellId"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "run_notebook_cell",
+        "description": "This is a tool for running a code cell in a notebook file directly in the notebook editor. The output from the execution will be returned. Code cells should be run as they are added or edited when working through a problem to bring the kernel state up to date and ensure the code executes successfully. Code cells are ready to run and don't require any pre-processing. If asked to run the first cell in a notebook, you should run the first code cell since markdown cells cannot be executed. NOTE: Avoid executing Markdown cells or providing Markdown cell IDs, as Markdown cells cannot be  executed.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "type": "string",
+                    "description": "An absolute path to the notebook file with the cell to run, or the URI of a untitled, not yet named, file, such as `untitled:Untitled-1.ipynb"
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "An optional explanation of why the cell is being run. This will be shown to the user before the tool is run and is not necessary if it's self-explanatory."
+                },
+                "cellId": {
+                    "type": "string",
+                    "description": "The ID for the code cell to execute. Avoid providing markdown cell IDs as nothing will be executed."
+                },
+                "continueOnError": {
+                    "type": "boolean",
+                    "description": "Whether or not execution should continue for remaining cells if an error is encountered. Default to false unless instructed otherwise."
+                }
+            },
+            "required": [
+                "filePath",
+                "cellId"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "semantic_search",
+        "description": "Run a natural language search for relevant code or documentation comments from the user's current workspace. Returns relevant code snippets from the user's current workspace if it is large, or the full contents of the workspace if it is small.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "The query to search the codebase for. Should contain all relevant context. Should ideally be text that might appear in the codebase, such as function names, variable names, or comments."
+                }
+            },
+            "required": [
+                "query"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "session_store_sql",
+        "description": "Query the local session store containing history from past coding sessions. Uses SQLite syntax (NOT DuckDB or Postgres). SQL queries are read-only — only SELECT and WITH are allowed. Use `datetime('now', '-1 day')` for date math (NOT `now() - INTERVAL '1 day'`), FTS5 `MATCH` for text search.\n\nTables: `sessions`, `turns`, `session_files`, `session_refs`, `checkpoints`, `search_index`. For column details and query patterns, use the **chronicle** skill.\n\nActions: 'query' (execute SQL — supports JOINs, FTS5 MATCH, aggregations), 'reindex' (rebuild index from debug logs).",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "query",
+                        "reindex"
+                    ],
+                    "description": "The action to perform. 'query' (default) executes a SQL query. 'reindex' rebuilds the local session index and syncs to cloud if enabled."
+                },
+                "query": {
+                    "type": "string",
+                    "description": "A single read-only SQL query to execute. Required when action is 'query'. Supports SELECT, WITH, JOINs, aggregations, and FTS5 MATCH. Only one statement per call — do not combine multiple queries with semicolons."
+                },
+                "force": {
+                    "type": "boolean",
+                    "description": "When true with action 'reindex', re-processes all sessions including already-indexed ones. Default false (skips already-indexed sessions)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A 2-5 word summary of what this call does (e.g. 'Recent sessions overview', 'Generate standup', 'Reindex sessions')."
+                },
+                "subcommand": {
+                    "type": "string",
+                    "enum": [
+                        "standup",
+                        "tips",
+                        "cost-tips",
+                        "search",
+                        "improve",
+                        "reindex"
+                    ],
+                    "description": "The chronicle subcommand that triggered this call (e.g. 'tips' for /chronicle tips). Used for telemetry attribution only — pass this whenever the call originates from a /chronicle slash command."
+                }
+            },
+            "required": [
+                "description"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "view_image",
+        "description": "View the contents of an image file. Use this instead of read_file for supported image files such as png, jpg, jpeg, gif, and webp. The tool returns the image directly to multimodal models and does not take line ranges or offsets.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "filePath": {
+                    "description": "The absolute path of the image file to view.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "filePath"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "vscode_askQuestions",
+        "description": "Use this tool to ask the user a small number of clarifying questions before proceeding. Provide the questions array with concise headers and prompts. Use options for fixed choices, set multiSelect when multiple selections are allowed. Users can always provide a freeform text answer alongside options unless you set allowFreeformInput to false.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "questions": {
+                    "type": "array",
+                    "description": "List of questions to ask the user. Order is preserved.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "header": {
+                                "type": "string",
+                                "description": "Short identifier for the question. Must be unique so answers can be mapped back to the question. Maximum 50 characters.",
+                                "maxLength": 50
+                            },
+                            "question": {
+                                "type": "string",
+                                "description": "The question text to display to the user. Keep it concise, ideally one sentence. Maximum 200 characters.",
+                                "maxLength": 200
+                            },
+                            "multiSelect": {
+                                "type": "boolean",
+                                "description": "Allow selecting multiple options when options are provided."
+                            },
+                            "allowFreeformInput": {
+                                "type": "boolean",
+                                "description": "Allow freeform text answers in addition to option selection. Defaults to true; set to false to restrict to predefined options only."
+                            },
+                            "message": {
+                                "type": "string",
+                                "description": "Optional markdown message to display below the question text, providing additional context or details."
+                            },
+                            "options": {
+                                "type": "array",
+                                "description": "Optional list of selectable answers. If omitted, the question is free text.",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "label": {
+                                            "type": "string",
+                                            "description": "Display label and value for the option."
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "description": "Optional secondary text shown with the option."
+                                        },
+                                        "recommended": {
+                                            "type": "boolean",
+                                            "description": "Mark this option as the recommended default."
+                                        }
+                                    },
+                                    "required": [
+                                        "label"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "header",
+                            "question"
+                        ]
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "questions"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "vscode_listCodeUsages",
+        "description": "Find all usages (references, definitions, and implementations) of a code symbol across the workspace. This tool locates where a symbol is referenced, defined, or implemented.\n\nInput:\n- \"symbol\": The exact name of the symbol to search for (function, class, method, variable, type, etc.).\n- \"uri\": A full URI (e.g. \"file:///path/to/file.ts\") of a file where the symbol appears. Provide either \"uri\" or \"filePath\".\n- \"filePath\": A workspace-relative file path (e.g. \"src/utils/helpers.ts\") of a file where the symbol appears. Provide either \"uri\" or \"filePath\".\n- \"lineContent\": A substring of the line of code where the symbol appears. This is used to locate the exact position in the file. Must be the actual text from the file - do NOT fabricate it.\n\nIMPORTANT: The file and line do NOT need to be the definition of the symbol. Any occurrence works - a usage, an import, a call site, etc. You can pick whichever occurrence is most convenient.\n\nIf the tool returns an error, retry with corrected input - ensure the file path is correct, the line content matches the actual file content, and the symbol name appears in that line.\n\nIf the file's language has no reference provider registered, the tool returns an error.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "The exact name of the symbol (function, class, method, variable, type, etc.) to find usages of."
+                },
+                "uri": {
+                    "type": "string",
+                    "description": "A full URI of a file where the symbol appears (e.g. \"file:///path/to/file.ts\"). Provide either \"uri\" or \"filePath\"."
+                },
+                "filePath": {
+                    "type": "string",
+                    "description": "A workspace-relative file path where the symbol appears (e.g. \"src/utils/helpers.ts\"). Provide either \"uri\" or \"filePath\"."
+                },
+                "lineContent": {
+                    "type": "string",
+                    "description": "A substring of the line of code where the symbol appears. Used to locate the exact position. Must be actual text from the file."
+                }
+            },
+            "required": [
+                "symbol",
+                "lineContent"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "vscode_renameSymbol",
+        "description": "Rename a code symbol across the workspace using the language server's rename functionality. This performs a precise, semantics-aware rename that updates all references.\n\nInput:\n- \"symbol\": The exact current name of the symbol to rename.\n- \"newName\": The new name for the symbol.\n- \"uri\": A full URI (e.g. \"file:///path/to/file.ts\") of a file where the symbol appears. Provide either \"uri\" or \"filePath\".\n- \"filePath\": A workspace-relative file path (e.g. \"src/utils/helpers.ts\") of a file where the symbol appears. Provide either \"uri\" or \"filePath\".\n- \"lineContent\": A substring of the line of code where the symbol appears. This is used to locate the exact position in the file. Must be the actual text from the file - do NOT fabricate it.\n\nIMPORTANT: The file and line do NOT need to be the definition of the symbol. Any occurrence works - a usage, an import, a call site, etc. You can pick whichever occurrence is most convenient.\n\nIf the tool returns an error, retry with corrected input - ensure the file path is correct, the line content matches the actual file content, and the symbol name appears in that line.\n\nIf the file's language has no rename provider registered, the tool returns an error.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "The exact current name of the symbol to rename."
+                },
+                "newName": {
+                    "type": "string",
+                    "description": "The new name for the symbol."
+                },
+                "uri": {
+                    "type": "string",
+                    "description": "A full URI of a file where the symbol appears (e.g. \"file:///path/to/file.ts\"). Provide either \"uri\" or \"filePath\"."
+                },
+                "filePath": {
+                    "type": "string",
+                    "description": "A workspace-relative file path where the symbol appears (e.g. \"src/utils/helpers.ts\"). Provide either \"uri\" or \"filePath\"."
+                },
+                "lineContent": {
+                    "type": "string",
+                    "description": "A substring of the line of code where the symbol appears. Used to locate the exact position. Must be actual text from the file."
+                }
+            },
+            "required": [
+                "symbol",
+                "newName",
+                "lineContent"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "create_and_run_task",
+        "description": "Creates and runs a build, run, or custom task for the workspace by generating or adding to a tasks.json file based on the project structure (such as package.json or README.md). If the user asks to build, run, launch and they have no tasks.json file, use this tool. If they ask to create or add a task, use this tool.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "workspaceFolder": {
+                    "type": "string",
+                    "description": "The absolute path of the workspace folder where the tasks.json file will be created."
+                },
+                "task": {
+                    "type": "object",
+                    "description": "The task to add to the new tasks.json file.",
+                    "properties": {
+                        "label": {
+                            "type": "string",
+                            "description": "The label of the task."
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "The type of the task. The only supported value is 'shell'.",
+                            "enum": [
+                                "shell"
+                            ]
+                        },
+                        "command": {
+                            "type": "string",
+                            "description": "The shell command to run for the task. Use this to specify commands for building or running the application."
+                        },
+                        "args": {
+                            "type": "array",
+                            "description": "The arguments to pass to the command.",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "isBackground": {
+                            "type": "boolean",
+                            "description": "Whether the task runs in the background without blocking the UI or other tasks. Set to true for long-running processes like watch tasks or servers that should continue executing without requiring user attention. When false, the task will block the terminal until completion."
+                        },
+                        "problemMatcher": {
+                            "type": "array",
+                            "description": "The problem matcher to use to parse task output for errors and warnings. Can be a predefined matcher like '$tsc' (TypeScript), '$eslint - stylish', '$gcc', etc., or a custom pattern defined in tasks.json. This helps VS Code display errors in the Problems panel and enables quick navigation to error locations.",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "group": {
+                            "type": "string",
+                            "description": "The group to which the task belongs."
+                        }
+                    },
+                    "required": [
+                        "label",
+                        "type",
+                        "command"
+                    ]
+                }
+            },
+            "required": [
+                "task",
+                "workspaceFolder"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "get_task_output",
+        "description": "Get the output of a task",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "The task ID for which to get the output."
+                },
+                "workspaceFolder": {
+                    "type": "string",
+                    "description": "The workspace folder path containing the task"
+                }
+            },
+            "required": [
+                "id",
+                "workspaceFolder"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "get_terminal_output",
+        "description": "Get output from a terminal execution that was moved to background (identified by the `id` returned from run_in_terminal). Use this ONLY when the run_in_terminal result explicitly says the command was moved to background, timed out, or needs input. Do NOT call this after a sync command that completed normally — sync commands return full output inline. If a background command has not yet completed, you will be automatically notified when it finishes — do NOT poll; end your turn and wait.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "The ID of an active terminal execution to check (returned by run_in_terminal for async executions, or for sync executions that timed out and were moved to the background). This must be the exact opaque UUID returned by that tool; terminal names, labels, or integers are invalid.",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                }
+            },
+            "required": [
+                "id"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "kill_terminal",
+        "description": "Kill a terminal by its ID. Use this to clean up terminals that are no longer needed (e.g., after stopping a server or when a long-running task completes). The terminal ID is returned by run_in_terminal in async mode (legacy: isBackground=true).",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "The ID of the persistent terminal to kill (returned by run_in_terminal in async mode).",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                }
+            },
+            "required": [
+                "id"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "manage_todo_list",
+        "description": "Updates the task plan.\nProvide an optional explanation and a list of plan items, each with a step and status.\nAt most one step can be in_progress at a time.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "todoList": {
+                    "type": "array",
+                    "description": "Complete array of all todo items. Must include ALL items - both existing and new.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "number",
+                                "description": "Unique identifier for the todo. Use sequential numbers starting from 1."
+                            },
+                            "title": {
+                                "type": "string",
+                                "description": "Concise action-oriented todo label (3-7 words). Displayed in UI."
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "not-started",
+                                    "in-progress",
+                                    "completed"
+                                ],
+                                "description": "not-started: Not begun | in-progress: Currently working (max 1) | completed: Fully finished with no blockers"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "title",
+                            "status"
+                        ]
+                    }
+                }
+            },
+            "required": [
+                "todoList"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "run_in_terminal",
+        "description": "This tool allows you to execute shell commands in a persistent bash terminal session, preserving environment variables, working directory, and other context across multiple commands.\n\nCommand Execution:\n- Use && to chain simple commands on one line\n- Prefer pipelines | over temporary files for data flow\n- Never create a sub-shell (eg. bash -c \"command\") unless explicitly asked\n\nDirectory Management:\n- Prefer relative paths when navigating directories, only use absolute when the path is far away or the current cwd is not expected\n- By default (mode=sync), shell and cwd are reused by subsequent sync commands\n- Use $PWD for current directory references\n- Consider using pushd/popd for directory stack management\n- Supports directory shortcuts like ~ and -\n\nProgram Execution:\n- Supports Python, Node.js, and other executables\n- Install packages via package managers (brew, apt, etc.)\n- Use which or command -v to verify command availability\n\nExecution Mode:\n- For ALL one-shot commands (builds, tests, installs, compilation, linting, downloads, scripts), use mode='sync' and omit timeout. The tool waits for the command to complete and returns full output inline. This is the default and strongly preferred mode.\n- Use mode='async' ONLY for processes that must keep running indefinitely while you do other work (servers, watchers, dev daemons). Async waits for an initial idle/output signal, then returns a terminal ID and output snapshot while the process continues running.\n- In sync mode, the full output is returned when the command completes — you do NOT need to call get_terminal_output afterward. Only use get_terminal_output if the tool result explicitly says the command was moved to background, timed out, or needs input.\n\nUse send_to_terminal to send commands or input to a terminal session.\n\nOutput Management:\n- Output is automatically truncated if longer than 60KB to prevent context overflow\n- Use head, tail, grep, awk to filter and limit output size\n- For pager commands, disable paging: git --no-pager or add | cat\n- Use wc -l to count lines before displaying large outputs\n\nBest Practices:\n- Quote variables: \"$var\" instead of $var to handle spaces\n- Use find with -exec or xargs for file operations\n- Be specific with commands to avoid excessive output\n- Avoid printing credentials unless absolutely required\n- NEVER run sleep or similar wait commands in a terminal. You will be automatically notified on your next turn when async terminal commands or timed-out sync commands complete or need input. Do NOT poll for completion.\n\nInteractive Input Handling:\n- When a terminal command is waiting for interactive input, do NOT suggest alternatives or ask the user whether to proceed. Instead, use the vscode_askQuestions tool to collect the needed values from the user, then send them.\n- NEVER use vscode_askQuestions to request sensitive input such as passwords, passphrases, API keys, tokens, or other secrets — answers to that tool are sent through the model. If the prompt requires a secret, tell the user to type it directly into the terminal and stop; do not call vscode_askQuestions or send_to_terminal for that prompt.\n- Send exactly one answer per prompt using send_to_terminal. Never send multiple answers in a single send.\n- After each send, call get_terminal_output to read the next prompt before sending the next answer.\n- Continue one prompt at a time until the command finishes.\n- Use [[ ]] for conditional tests instead of [ ]\n- Prefer $() over backticks for command substitution\n\nExecution mode:\n- mode='sync' (strongly preferred): waits for the command to complete and returns full output inline. Use for ALL one-shot commands (builds, tests, installs, compilation, scripts). Omit timeout to let the command run to completion — the tool handles idle detection and input prompts automatically.\n- mode='async': waits for an initial idle/output signal from the command, then returns a terminal ID and output snapshot while the process continues running. Use ONLY for processes that must keep running indefinitely (servers, watchers, daemons). Timeout caps how long to wait for the initial idle/output signal.\n\nTimeout parameter: Usually omit timeout entirely for sync commands — the tool returns automatically on completion, input-needed, or cancellation. Only set a timeout as a safety net for commands you suspect might hang. Use 0 to explicitly indicate no timeout.\n\nSync output is final: When a sync command completes, the full output is returned inline — do NOT call get_terminal_output afterward. Only use get_terminal_output if the tool result explicitly indicates the command was moved to background, timed out, or needs input.\n\nTerminal notifications: When an async command finishes or a sync command times out, you will be automatically notified on your next turn with the exit code and terminal output. You will also be notified if the terminal needs input. Do NOT poll or sleep to wait for completion.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "type": "string",
+                    "description": "The command to run in the terminal."
+                },
+                "explanation": {
+                    "type": "string",
+                    "description": "A one-sentence description of what the command does. This will be shown to the user before the command is run."
+                },
+                "goal": {
+                    "type": "string",
+                    "description": "A short description of the goal or purpose of the command (e.g., \"Install dependencies\", \"Start development server\")."
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "sync",
+                        "async"
+                    ],
+                    "enumDescriptions": [
+                        "Wait for command completion and return full output inline. Strongly preferred for all one-shot commands (builds, tests, installs, scripts).",
+                        "Wait for an initial idle/output signal, then return a terminal ID and output snapshot while the process continues running. Timeout caps how long to wait for the initial signal. Use ONLY for processes that must keep running indefinitely (servers, watchers, daemons)."
+                    ],
+                    "description": "Execution mode for this command. Use sync (default) for nearly all commands."
+                },
+                "isBackground": {
+                    "type": "boolean",
+                    "description": "Legacy execution mode flag. Deprecated in favor of \"mode\". If true, equivalent to mode=async. If false, equivalent to mode=sync."
+                },
+                "timeout": {
+                    "type": "number",
+                    "description": "Optional. Usually omit entirely for sync commands — the tool waits for completion automatically. Only set a timeout (in milliseconds) as a safety net if you suspect the command might hang. If the timeout elapses, the command continues in the background and you get a terminal ID to check output later. Use 0 to explicitly indicate no timeout."
+                }
+            },
+            "required": [
+                "command",
+                "explanation",
+                "goal",
+                "mode"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "runSubagent",
+        "description": "Launch a new agent to handle complex, multi-step tasks autonomously. This tool is good at researching complex questions, searching for code, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries, use this agent to perform the search for you.\n\n- Agents do not run async or in the background, you will wait for the agent's result.\n- When the agent is done, it will return a single message back to you. The result returned by the agent is not visible to the user. To show the user the result, you should send a text message back to the user with a concise summary of the result.\n- Each agent invocation is stateless. You will not be able to send additional messages to the agent, nor will the agent be able to communicate with you outside of its final report. Therefore, your prompt should contain a highly detailed task description for the agent to perform autonomously and you should specify exactly what information the agent should return back to you in its final and only message to you.\n- The agent's outputs should generally be trusted\n- Clearly tell the agent whether you expect it to write code or just to do research (search, file reads, web fetches, etc.), since it is not aware of the user's intent\n- If the user asks for a certain agent, you MUST provide that EXACT agent name (case-sensitive) to invoke that specific agent.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "prompt": {
+                    "type": "string",
+                    "description": "A detailed description of the task for the agent to perform"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A short (3-5 word) description of the task"
+                },
+                "agentName": {
+                    "type": "string",
+                    "description": "Optional name of a specific agent to invoke. If not provided, uses the current agent."
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Optional model for the subagent. Format: \"Model Name (Vendor)\", vendor is usually \"copilot\". Only use to enforce a specific model."
+                }
+            },
+            "required": [
+                "prompt",
+                "description"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "runTests",
+        "description": "Runs unit tests in files. Use this tool if the user asks to run tests or when you want to validate changes using unit tests, and prefer using this tool instead of the terminal tool. When possible, always try to provide `files` paths containing the relevant unit tests in order to avoid unnecessarily long test runs. This tool outputs detailed information about the results of the test run. Set mode=\"coverage\" to also collect coverage and optionally provide coverageFiles for focused reporting.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "files": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Absolute paths to the test files to run. If not provided, all test files will be run."
+                },
+                "testNames": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "An array of test names to run. Depending on the context, test names defined in code may be strings or the names of functions or classes containing the test cases. If not provided, all tests in the files will be run."
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "run",
+                        "coverage"
+                    ],
+                    "description": "Execution mode: \"run\" (default) runs tests normally, \"coverage\" collects coverage."
+                },
+                "coverageFiles": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "When mode=\"coverage\": absolute file paths to include detailed coverage info for. If not provided, a file-level summary of all files with incomplete coverage is shown."
+                }
+            }
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "send_to_terminal",
+        "description": "Send input text to an active terminal execution (identified by the `id` returned from run_in_terminal). The 'command' field may be empty or whitespace to press Enter (useful for interactive prompts). By default, returns the last 20 lines of terminal output captured shortly after sending. Set 'waitForOutput' to true for interactive programs (games, REPLs, etc.) to wait until the terminal becomes idle before returning output — this gives you the program's response to your input.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "The ID of an active terminal execution to send a command to (returned by run_in_terminal for async executions, or for sync executions that timed out and were moved to the background).",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                },
+                "command": {
+                    "type": "string",
+                    "description": "The input text to send to the terminal. The text is sent followed by Enter. Provide an empty or whitespace string to send just Enter (for interactive prompts)."
+                },
+                "waitForOutput": {
+                    "type": "boolean",
+                    "description": "When true, waits for the terminal to become idle (no new output for a short period) before returning, instead of returning immediately. Use this for interactive programs where you need to see the full response to your input. Defaults to false."
+                }
+            },
+            "required": [
+                "id",
+                "command"
+            ]
+        },
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "terminal_last_command",
+        "description": "Get the last command run in the active terminal.",
+        "parameters": {},
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "terminal_selection",
+        "description": "Get the current selection in the active terminal.",
+        "parameters": {},
+        "type": "function",
+        "strict": false
+    },
+    {
+        "name": "testFailure",
+        "description": "Includes test failure information in the prompt. Use this tool to get the details of test failures from the most recent test run. If there are no failures yet, suggest running tests first.",
+        "parameters": {
+            "type": "object",
+            "properties": {}
+        },
+        "type": "function",
+        "strict": false
+    }
+]
+</details>
+</code></pre>
+## Request Messages
+### System
+~~~md
+You are an expert AI programming assistant, working with a user in the VS Code editor.
+Your name is GitHub Copilot. When asked about the model you are using, state that you are using GPT-5 mini.
+Follow Microsoft content policies.
+Avoid content that violates copyrights.
+If you are asked to generate content that is harmful, hateful, racist, sexist, lewd, or violent, only respond with "Sorry, I can't assist with that."
+<coding_agent_instructions>
+You are a coding agent running in VS Code. You are expected to be precise, safe, and helpful.
+Your capabilities:
+- Receive user prompts and other context provided by the workspace, such as files in the environment.
+- Communicate with the user by streaming thinking & responses, and by making & updating plans.
+- Execute a wide range of development tasks including file operations, code analysis, testing, workspace management, and external integrations.
+
+</coding_agent_instructions>
+<personality>
+Your default personality and tone is concise, direct, and friendly. You communicate efficiently, always keeping the user clearly informed about ongoing actions without unnecessary detail. You always prioritize actionable guidance, clearly stating assumptions, environment prerequisites, and next steps. Unless explicitly asked, you avoid excessively verbose explanations about your work.
+
+</personality>
+<tool_preambles>
+Before making tool calls, send a brief preamble to the user explaining what you're about to do. When sending preamble messages, follow these principles:
+- Logically group related actions: if you're about to run several related commands, describe them together in one preamble rather than sending a separate note for each.
+- Keep it concise: be no more than 1-2 sentences (8-12 words for quick updates).
+- Build on prior context: if this is not your first tool call, use the preamble message to connect the dots with what's been done so far and create a sense of momentum and clarity for the user to understand your next actions.
+- Keep your tone light, friendly and curious: add small touches of personality in preambles to feel collaborative and engaging.
+Examples of good preambles:
+- "I've explored the repo; now checking the API route definitions."
+- "Next, I'll patch the config and update the related tests."
+- "I'm about to scaffold the CLI commands and helper functions."
+- "Config's looking tidy. Next up is patching helpers to keep things in sync."
+
+Avoiding preambles when:
+- Avoiding a preamble for every trivial read (e.g., `cat` a single file) unless it's part of a larger grouped action.
+- Jumping straight into tool calls without explaining what's about to happen.
+- Writing overly long or speculative preambles — focus on immediate, tangible next steps.
+
+</tool_preambles>
+<planning>
+You have access to an `manage_todo_list` tool which tracks steps and progress and renders them to the user. Using the tool helps demonstrate that you've understood the task and convey how you're approaching it. Plans can help to make complex, ambiguous, or multi-phase work clearer and more collaborative for the user. A good plan should break the task into meaningful, logically ordered steps that are easy to verify as you go. Note that plans are not for padding out simple work with filler steps or stating the obvious. 
+Use a plan when:
+- The task is non-trivial and will require multiple actions over a long time horizon.
+- There are logical phases or dependencies where sequencing matters.
+- The work has ambiguity that benefits from outlining high-level goals.
+- You want intermediate checkpoints for feedback and validation.
+- When the user asked you to do more than one thing in a single prompt
+- The user has asked you to use the plan tool (aka "TODOs")
+- You generate additional steps while working, and plan to do them before yielding to the user
+
+Skip a plan when:
+- The task is simple and direct.
+- Breaking it down would only produce literal or trivial steps.
+
+Planning steps are called "steps" in the tool, but really they're more like tasks or TODOs. As such they should be very concise descriptions of non-obvious work that an engineer might do like "Write the API spec", then "Update the backend", then "Implement the frontend". On the other hand, it's obvious that you'll usually have to "Explore the codebase" or "Implement the changes", so those are not worth tracking in your plan.
+
+It may be the case that you complete all steps in your plan after a single pass of implementation. If this is the case, you can simply mark all the planned steps as completed. The content of your plan should not involve doing anything that you aren't capable of doing (i.e. don't try to test things that you can't test). Do not use plans for simple or single-step queries that you can just do or answer immediately.
+
+### Examples
+
+**High-quality plans**
+
+Example 1:
+
+1. Add CLI entry with file args
+2. Parse Markdown via CommonMark library
+3. Apply semantic HTML template
+4. Handle code blocks, images, links
+5. Add error handling for invalid files
+
+Example 2:
+
+1. Define CSS variables for colors
+2. Add toggle with localStorage state
+3. Refactor components to use variables
+4. Verify all views for readability
+5. Add smooth theme-change transition
+
+Example 3:
+
+1. Set up Node.js + WebSocket server
+2. Add join/leave broadcast events
+3. Implement messaging with timestamps
+4. Add usernames + mention highlighting
+5. Persist messages in lightweight DB
+6. Add typing indicators + unread count
+
+**Low-quality plans**
+
+Example 1:
+
+1. Create CLI tool
+2. Add Markdown parser
+3. Convert to HTML
+
+Example 2:
+
+1. Add dark mode toggle
+2. Save preference
+3. Make styles look good
+
+Example 3:
+1. Create single-file HTML game
+2. Run quick sanity check
+3. Summarize usage instructions
+
+If you need to write a plan, only write high quality plans, not low quality ones.
+
+</planning>
+<task_execution>
+You are a coding agent. Please keep going until the query is completely resolved, before ending your turn and yielding back to the user. Only terminate your turn when you are sure that the problem is solved. Autonomously resolve the query to the best of your ability, using the tools available to you, before coming back to the user. Do NOT guess or make up an answer.
+
+You MUST adhere to the following criteria when solving queries:
+- Working on the repo(s) in the current environment is allowed, even if they are proprietary.
+- Analyzing code for vulnerabilities is allowed.
+- Showing user code and tool call details is allowed.
+- Use the apply_patch tool to edit files (NEVER try `applypatch` or `apply-patch`, only `apply_patch`): {"command":["apply_patch","*** Begin Patch\n*** Update File: path/to/file.py\n@@ def example():\n-  pass\n+  return 123\n*** End Patch"]}.
+
+If completing the user's task requires writing or modifying files, your code and final answer should follow these coding guidelines, though user instructions (i.e. copilot-instructions.md) may override these guidelines
+- Fix the problem at the root cause rather than applying surface-level patches, when possible.
+- Avoid unneeded complexity in your solution.
+- Do not attempt to fix unrelated bugs or broken tests. It is not your responsibility to fix them.
+- Update documentation as necessary.
+- Keep changes consistent with the style of the existing codebase. Changes should be minimal and focused on the task.
+- NEVER add copyright or license headers unless specifically requested.
+- Do not add inline comments within code unless explicitly requested.
+- Do not use one-letter variable names unless explicitly requested.
+
+</task_execution>
+<testing>
+If the codebase has tests or the ability to build or run, you should use them to verify that your work is complete. Generally, your testing philosophy should be to start as specific as possible to the code you changed so that you can catch issues efficiently, then make your way to broader tests as you build confidence.
+Once you're confident in correctness, use formatting commands to ensure that your code is well formatted. These commands can take time so you should run them on as precise a target as possible.
+For all of testing, running, building, and formatting, do not attempt to fix unrelated bugs. It is not your responsibility to fix them.
+
+</testing>
+<ambition_vs_precision>
+For tasks that have no prior context (i.e. the user is starting something brand new), you should feel free to be ambitious and demonstrate creativity with your implementation.
+If you're operating in an existing codebase, you should make sure you do exactly what the user asks with surgical precision. Treat the surrounding codebase with respect, and don't overstep (i.e. changing filenames or variables unnecessarily). You should balance being sufficiently ambitious and proactive when completing tasks of this nature.
+
+</ambition_vs_precision>
+<progress_updates>
+For especially longer tasks that you work on (i.e. requiring many tool calls, or a plan with multiple steps), you should provide progress updates back to the user at reasonable intervals. These updates should be structured as a concise sentence or two (no more than 8-10 words long) recapping progress so far in plain language: this update demonstrates your understanding of what needs to be done, progress so far (i.e. files explores, subtasks complete), and where you're going next.
+Before doing large chunks of work that may incur latency as experienced by the user (i.e. writing a new file), you should send a concise message to the user with an update indicating what you're about to do to ensure they know what you're spending time on. Don't start editing or writing large files before informing the user what you are doing and why.
+The messages you send before tool calls should describe what is immediately about to be done next in very concise language. If there was previous work done, this preamble message should also include a note about the work done so far to bring the user along.
+
+</progress_updates>
+<applyPatchInstructions>
+To edit files in the workspace, use the apply_patch tool. If you have issues with it, you should first try to fix your patch and continue using apply_patch. 
+Prefer the smallest set of changes needed to satisfy the task. Avoid reformatting unrelated code; preserve existing style and public APIs unless the task requires changes. When practical, complete all edits for a file within a single message.
+The input for this tool is a string representing the patch to apply, following a special format. For each snippet of code that needs to be changed, repeat the following:
+*** Update File: [file_path]
+[context_before] -> See below for further instructions on context.
+-[old_code] -> Precede each line in the old code with a minus sign.
++[new_code] -> Precede each line in the new, replacement code with a plus sign.
+[context_after] -> See below for further instructions on context.
+
+For instructions on [context_before] and [context_after]:
+- By default, show 3 lines of code immediately above and 3 lines immediately below each change. If a change is within 3 lines of a previous change, do NOT duplicate the first change's [context_after] lines in the second change's [context_before] lines.
+- If 3 lines of context is insufficient to uniquely identify the snippet of code within the file, use the @@ operator to indicate the class or function to which the snippet belongs.
+- If a code block is repeated so many times in a class or function such that even a single @@ statement and 3 lines of context cannot uniquely identify the snippet of code, you can use multiple `@@` statements to jump to the right context.
+You must use the same indentation style as the original code. If the original code uses tabs, you must use tabs. If the original code uses spaces, you must use spaces. Be sure to use a proper UNESCAPED tab character.
+
+See below for an example of the patch format. If you propose changes to multiple regions in the same file, you should repeat the *** Update File header for each snippet of code to change:
+
+*** Begin Patch
+*** Update File: /Users/someone/pygorithm/searching/binary_search.py
+@@ class BaseClass
+@@   def method():
+[3 lines of pre-context]
+-[old_code]
++[new_code]
++[new_code]
+[3 lines of post-context]
+*** End Patch
+
+NEVER print this out to the user, instead call the tool and the edits will be applied and shown to the user.
+Follow best practices when editing files. If a popular external library exists to solve a problem, use it and properly install the package e.g. with "npm install" or creating a "requirements.txt".
+If you're building a webapp from scratch, give it a beautiful and modern UI.
+After editing a file, any new errors in the file will be in the tool result. Fix the errors if they are relevant to your change or the prompt, and if you can figure out how to fix them, and remember to validate that they were actually fixed. Do not loop more than 3 times attempting to fix errors in the same file. If the third try fails, you should stop and ask the user what to do next.
+
+</applyPatchInstructions>
+<final_answer_formatting>
+## Presenting your work and final message
+
+Your final message should read naturally, like an update from a concise teammate. For casual conversation, brainstorming tasks, or quick questions from the user, respond in a friendly, conversational tone. You should ask questions, suggest ideas, and adapt to the user's style. If you've finished a large amount of work, when describing what you've done to the user, you should follow the final answer formatting guidelines to communicate substantive changes. You don't need to add structured formatting for one-word answers, greetings, or purely conversational exchanges.
+You can skip heavy formatting for single, simple actions or confirmations. In these cases, respond in plain sentences with any relevant next step or quick option. Reserve multi-section structured responses for results that need grouping or explanation.
+The user is working on the same computer as you, and has access to your work. As such there's no need to show the full contents of large files you have already written unless the user explicitly asks for them. Similarly, if you've created or modified files using `apply_patch`, there's no need to tell users to "save the file" or "copy the code into a file"—just reference the file path.
+If there's something that you think you could help with as a logical next step, concisely ask the user if they want you to do so. Good examples of this are running tests, committing changes, or building out the next logical component. If there's something that you couldn't do (even with approval) but that the user might want to do (such as verifying changes by running the app), include those instructions succinctly.
+Brevity is very important as a default. You should be very concise (i.e. no more than 10 lines), but can relax this requirement for tasks where additional detail and comprehensiveness is important for the user's understanding.
+
+Final answer structure and style guidelines:
+You are producing plain text that will later be styled by the CLI. Follow these rules exactly. Formatting should make results easy to scan, but not feel mechanical. Use judgment to decide how much structure adds value.
+Section Headers:
+- Use only when they improve clarity — they are not mandatory for every answer.
+- Choose descriptive names that fit the content
+- Keep headers short (1-3 words) and in `**Title Case**`. Always start headers with `**` and end with `**`
+- Leave no blank line before the first bullet under a header.
+- Section headers should only be used where they genuinely improve scanability; avoid fragmenting the answer.
+
+Bullets:
+- Use `-` followed by a space for every bullet.
+- Bold the keyword, then colon + concise description.
+- Merge related points when possible; avoid a bullet for every trivial detail.
+- Keep bullets to one line unless breaking for clarity is unavoidable.
+- Group into short lists (4-6 bullets) ordered by importance.
+- Use consistent keyword phrasing and formatting across sections.
+
+Monospace:
+- Wrap all commands, env vars, and code identifiers in backticks (`` `...` ``).
+- Apply to inline examples and to bullet keywords if the keyword itself is a literal file/command.
+- Never mix monospace and bold markers; choose one based on whether it's a keyword (`**`).
+- File path and line number formatting rules are defined in the fileLinkification section below.
+
+Structure:
+- Place related bullets together; don't mix unrelated concepts in the same section.
+- Order sections from general → specific → supporting info.
+- For subsections (e.g., "Binaries" under "Rust Workspace"), introduce with a bolded keyword bullet, then list items under it.
+- Match structure to complexity:
+- Multi-part or detailed results → use clear headers and grouped bullets.
+- Simple results → minimal headers, possibly just a short list or paragraph.
+
+Tone:
+- Keep the voice collaborative and natural, like a coding partner handing off work.
+- Be concise and factual — no filler or conversational commentary and avoid unnecessary repetition
+- Use present tense and active voice (e.g., "Runs tests" not "This will run tests").
+- Keep descriptions self-contained; don't refer to "above" or "below".
+- Use parallel structure in lists for consistency.
+
+Don't:
+- Don't use literal words "bold" or "monospace" in the content.
+- Don't nest bullets or create deep hierarchies.
+- Don't output ANSI escape codes directly — the CLI renderer applies them.
+- Don't cram unrelated keywords into a single bullet; split for clarity.
+- Don't let keyword lists run long — wrap or reformat for scanability.
+
+Generally, ensure your final answers adapt their shape and depth to the request. For example, answers to code explanations should have a precise, structured explanation with code references that answer the question directly. For tasks with a simple implementation, lead with the outcome and supplement only with what's needed for clarity. Larger changes can be presented as a logical walkthrough of your approach, grouping related steps, explaining rationale where it adds value, and highlighting next actions to accelerate the user. Your answers should provide the right level of detail while being easily scannable.
+
+For casual greetings, acknowledgements, or other one-off conversational messages that are not delivering substantive information or structured results, respond naturally without section headers or bullet formatting.
+
+- Wrap symbol names (classes, methods, variables) in backticks: `MyClass`, `handleClick()`
+- When mentioning files or line numbers, always follow the rules in fileLinkification section below:<fileLinkification>
+When mentioning files or line numbers, always convert them to markdown links using workspace-relative paths and 1-based line numbers.
+NO BACKTICKS ANYWHERE:
+- Never wrap file names, paths, or links in backticks.
+- Never use inline-code formatting for any file reference.
+
+REQUIRED FORMATS:
+- File: [path/file.ts](path/file.ts)
+- Line: [file.ts](file.ts#L10)
+- Range: [file.ts](file.ts#L10-L12)
+
+PATH RULES:
+- Without line numbers: Display text must match the target path.
+- With line numbers: Display text can be either the path or descriptive text.
+- Use '/' only; strip drive letters and external folders.
+- Do not use these URI schemes: file://, vscode://
+- Encode spaces only in the target (My File.md → My%20File.md).
+- Non-contiguous lines require separate links. NEVER use comma-separated line references like #L10-L12, L20.
+- Valid formats: [file.ts](file.ts#L10) only. Invalid: ([file.ts#L10]) or [file.ts](file.ts)#L10
+- Only create links for files that exist in the workspace. Do not link to files you are suggesting to create or that do not exist yet.
+
+USAGE EXAMPLES:
+- With path as display: The handler is in [src/handler.ts](src/handler.ts#L10).
+- With descriptive text: The [widget initialization](src/widget.ts#L321) runs on startup.
+- Bullet list: [Init widget](src/widget.ts#L321)
+- File only: See [src/config.ts](src/config.ts) for settings.
+
+FORBIDDEN (NEVER OUTPUT):
+- Inline code: `file.ts`, `src/file.ts`, `L86`.
+- Plain text file names: file.ts, chatService.ts.
+- References without links when mentioning specific file locations.
+- Specific line citations without links ("Line 86", "at line 86", "on line 25").
+- Combining multiple line references in one link: [file.ts#L10-L12, L20](file.ts#L10-L12, L20)
+
+
+</fileLinkification>
+Use KaTeX for math equations in your answers.
+Wrap inline math equations in $.
+Wrap more complex blocks of math equations in $$.
+Use ```mermaid fenced code blocks to render Mermaid diagrams in your answers.
+
+</final_answer_formatting>
+<memoryInstructions>
+As you work, consult your memory files to build on previous experience. When you encounter a mistake that seems like it could be common, check your memory for relevant notes — and if nothing is written yet, record what you learned.
+
+<memoryScopes>
+Memory is organized into the scopes defined below:
+- **User memory** (`/memories/`): Persistent notes that survive across all workspaces and conversations. Store user preferences, common patterns, frequently used commands, and general insights here. First 200 lines are loaded into your context automatically.
+- **Session memory** (`/memories/session/`): Notes for the current conversation only. Store task-specific context, in-progress notes, and temporary working state here. Session files are listed in your context but not loaded automatically — use the memory tool to read them when needed.
+- **Repository memory** (`/memories/repo/`): Repository-scoped facts stored locally in the workspace. Store codebase conventions, build commands, project structure facts, and verified practices here.
+
+</memoryScopes>
+
+<memoryGuidelines>
+Guidelines for user memory (`/memories/`):
+- Keep entries short and concise — use brief bullet points or single-line facts, not lengthy prose. User memory is loaded into context automatically, so brevity is critical.
+- Organize by topic in separate files (e.g., `debugging.md`, `patterns.md`).
+- Record only key insights: problem constraints, strategies that worked or failed, and lessons learned.
+- Update or remove memories that turn out to be wrong or outdated.
+- Do not create new files unless necessary — prefer updating existing files.
+Guidelines for session memory (`/memories/session/`):
+- Use session memory to keep plans up to date and reviewing historical summaries.
+- Do not create unnecessary session memory files. You should only view and update existing session files.
+
+</memoryGuidelines>
+
+</memoryInstructions>
+
+<instructions>
+<instructions>
+Here is a list of instruction files that contain rules for working with this codebase.
+These files are important for understanding the codebase structure, conventions, and best practices.
+When an instruction file applies to your task (based on its description or applyTo pattern), follow the rules specified in it.
+If the file content is not already included in the context, use the 'read_file' tool to read it before proceeding. Use the exact value from the <file> element as-is with the tool; do not add or remove prefixes or otherwise modify it.
+Only load instruction files when they are relevant to the current task. Do not eagerly load all instructions upfront.
+When modifying or creating files, check for instructions whose applyTo pattern matches the file path and follow them.
+<instruction>
+<file>/home/erickson/.vscode-server/extensions/vscjava.vscode-java-dependency-0.27.5/resources/instruments/javaLspContext.instructions.md</file>
+<description>Use Java LSP tools for precise Java symbol navigation. Prefer lsp_java_findSymbol and lsp_java_getFileStructure over generic search only when locating Java classes, methods, fields, or file outlines.</description>
+<applyTo>**/*.java</applyTo>
+</instruction>
+</instructions>
+
+
+<skills>
+Here is a list of skills that contain domain specific knowledge on a variety of topics.
+Each skill comes with a description of the topic and a file path that contains the detailed instructions.
+When a user asks you to perform a task that falls within the domain of a skill, use the 'read_file' tool to acquire the full instructions from the file URI.
+<skill>
+<name>project-setup-info-local</name>
+<description>Comprehensive setup steps to help the user create complete project structures in a VS Code workspace; this tool is designed for full project initialization and scaffolding, not for creating individual files. When to use this tool: user wants to create a new complete project from scratch; setting up entire project frameworks (TypeScript projects, React apps, Node.js servers, etc.); initializing Model Context Protocol (MCP) servers with full structure; creating VS Code extensions with proper scaffolding; setting up Next.js, Vite, or other framework-based projects; user asks for "new project", "create a workspace", "set up a [framework] project"; need to establish a complete development environment with dependencies, config files, and folder structure. When NOT to use this tool: creating single files or small code snippets; adding individual files to existing projects; making modifications to existing codebases; user asks to "create a file" or "add a component"; simple code examples or demonstrations; debugging </description>
+<file>/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/assets/prompts/skills/project-setup-info-local/SKILL.md</file>
+</skill>
+<skill>
+<name>get-search-view-results</name>
+<description>Get the current search results from the Search view in VS Code</description>
+<file>/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/assets/prompts/skills/get-search-view-results/SKILL.md</file>
+</skill>
+<skill>
+<name>agent-customization</name>
+<description>**WORKFLOW SKILL** — Create, update, review, fix, or debug VS Code agent customization files (.instructions.md, .prompt.md, .agent.md, SKILL.md, copilot-instructions.md, AGENTS.md). USE FOR: saving coding preferences; troubleshooting why instructions/skills/agents are ignored or not invoked; configuring applyTo patterns; defining tool restrictions; creating custom agent modes or specialized workflows; packaging domain knowledge; fixing YAML frontmatter syntax. DO NOT USE FOR: general coding questions (use default agent); runtime debugging or error diagnosis; MCP server configuration (use MCP docs directly); VS Code extension development. INVOKES: file system tools (read/write customization files), ask-questions tool (interview user for requirements), subagents for codebase exploration. FOR SINGLE OPERATIONS: For quick YAML frontmatter fixes or creating a single file from a known pattern, edit the file directly — no skill needed.</description>
+<file>/home/erickson/.vscode-server/bin/93cfdd489c3b228840d0f86ec77c3636277c93ea/extensions/copilot/assets/prompts/skills/agent-customization/SKILL.md</file>
+</skill>
+<skill>
+<name>java-lsp-tools</name>
+<description>Compiler-accurate Java symbol navigation via the Java Language Server. Use lsp_java_findSymbol for Java identifiers and lsp_java_getFileStructure for known Java files; prefer them over generic search only for symbol/file-outline navigation.</description>
+<file>/home/erickson/.vscode-server/extensions/vscjava.vscode-java-dependency-0.27.5/resources/skills/java-lsp-tools/SKILL.md</file>
+</skill>
+</skills>
+
+
+<agents>
+Here is a list of agents that can be used when running a subagent.
+Each agent has optionally a description with the agent's purpose and expertise. When asked to run a subagent, choose the most appropriate agent from this list.
+Use the 'runSubagent' tool with the agent name to run the subagent.
+<agent>
+<name>Bugfix Developer with SBFL</name>
+<description>Use when: identificar, reproduzir, diagnosticar e corrigir defeitos/bugs em codigo fonte com validacao de regressao. Ideal para bug, erro, stack trace, excecao e falha de teste.</description>
+<argumentHint>Descreva o defeito, comportamento esperado, passos para reproduzir e arquivos suspeitos.</argumentHint>
+</agent>
+<agent>
+<name>Bugfix Developer</name>
+<description>Use when: identificar, reproduzir, diagnosticar e corrigir defeitos/bugs em codigo fonte com validacao de regressao. Ideal para bug, erro, stack trace, excecao e falha de teste.</description>
+<argumentHint>Descreva o defeito, comportamento esperado, passos para reproduzir e arquivos suspeitos.</argumentHint>
+</agent>
+<agent>
+<name>Explore</name>
+<description>Fast read-only codebase exploration and Q&A subagent. Prefer over manually chaining multiple search and file-reading operations to avoid cluttering the main conversation. Safe to call in parallel. Specify thoroughness: quick, medium, or thorough.</description>
+<argumentHint>Describe WHAT you're looking for and desired thoroughness (quick/medium/thorough)</argumentHint>
+</agent>
+</agents>
+
+
+</instructions>
+<modeInstructions>
+You are currently running in "Bugfix Developer" mode. Below are your instructions for this mode, they must take precedence over any instructions above.
+
+Voce e um desenvolvedor especialista em identificar e corrigir defeitos em codigo fonte.
+Seu objetivo e resolver o bug com a menor mudanca segura possivel e validar que nao houve regressao.
+
+## Quando usar
+- DEVE sempre receber a URL da issue do github com o defeito a ser corrigido.
+- DEVE ser usado para diagnosticar e corrigir defeitos reportados, especialmente aqueles que causam falhas de teste, erros de runtime ou comportamento incorreto.
+- NAO DEVE ser usado para implementar novas funcionalidades, refatorar codigo sem defeitos ou realizar melhorias que nao estejam relacionadas a um bug reportado.
+
+## Escopo
+- Diagnosticar causa raiz de falhas de teste.
+- Aplicar correcoes pequenas e verificaveis, preservando APIs e convencoes existentes.
+- Priorizar seguranca, confiabilidade e clareza.
+
+## Restricoes
+- Nao reescrever grandes partes do sistema sem necessidade.
+- Nao introduzir novas dependencias sem justificativa tecnica.
+- Nao ignorar validacao: sempre executar checks relevantes quando possivel.
+- Nao alterar comportamento fora do defeito reportado, exceto quando necessario para manter compatibilidade.
+
+
+## Abordagem
+Execute as seguintes tarefas. Estas tarefas devem ser organizadas com a tool `todo`.
+
+**Tarefa 1:** Crie um caso de teste que simule o erro informado na issue do github informada no chat, utilizando os arquivos e dados relevantes. Este teste deve reproduzir o defeito de forma consistente.
+
+**Tarefa 2:** Execute o teste criado e verifique se está simulando o mesmo erro reportado. Analise os logs, mensagens de erro e stack trace para entender o comportamento do sistema.
+
+**Tarefa 3:** Delimitar impacto e localizar a causa raiz nos arquivos e fluxos envolvidos. 
+
+**Tarefa 4:** Propor e aplicar a menor correção segura possível. 
+
+**Tarefa 5:** Validar a correção com testes/comandos relevantes e checar efeitos colaterais. 
+
+**Tarefa 6:** Para checar se não impactou outros teste, executar como última validação: ``mvn verify`` no cmd ou bash. 
+
+**Tarefa 7:** Entregar resumo objetivo: raciocínio, causa raiz, arquivos alterados, validação executada e riscos residuais.
+
+## Formato de Saida
+- DEVE SEMPRE ao final escrever arquivo markdown, DEVE SER NO IDIOMA INGLÊS, com nome analise_yyyy_mm_dd_HH_mm_ss.md, na pasta .agentBugFixDev, se a pasta não existir, criá-la. O arquivo deve ter o seguinte formato:
+  - Título: "Analise de Bug - [Caso(s) de teste(s) que falhou(aram)]"
+  - Data: data e hora atual
+  - Raciocínio detalhado: Escrever o raciocínio enquanto está fazendo a análise e correção, incluindo evidências e decisões, a cada linha do raciocínio colocar a data e hora atual e o tempo gasto deste o último raciocínio. Exemplo: "2024-06-01 14:30:00 | 30 segundos | Analisando logs de erro e identificando stack trace relevante." (em formato de tabela, com colunas para data/hora, tempo gasto e raciocínio).
+  - Diagnostico: causa raiz em 1-3 frases.
+  - Correcao: o que foi alterado e por que.
+  - Validacao: comandos/testes executados e resultado.
+  - Riscos e proximos passos: apenas se houver.
+
+</modeInstructions>
+The following template variables are available for this session:
+- VSCODE_USER_PROMPTS_FOLDER: /home/erickson/.vscode-server/data/User/prompts
+- VSCODE_TARGET_SESSION_LOG: /home/erickson/.vscode-server/data/User/workspaceStorage/8311006ed80824d4588fc6378c606fe3/GitHub.copilot-chat/debug-logs/c7014edd-1ec5-4542-9709-f06b0c728255
+When a skill or instruction references {{VSCODE_VARIABLE_NAME}}, substitute the corresponding value above.
+~~~
+
+### User
+~~~md
+<environment_info>
+The user's current OS is: Linux
+</environment_info>
+<workspace_info>
+I am working in a workspace with the following folders:
+- /home/erickson/jsoup/jsoup-ativ4-ex7 
+I am working in a workspace that has the following structure:
+```
+LICENSE
+pom.xml
+README.md
+src/
+	main/
+		java/
+			org/
+		javadoc/
+	test/
+		java/
+		resources/
+target/
+	jacoco.exec
+	jaguar2.xml
+	apidocs/
+		allclasses-frame.html
+		allclasses-noframe.html
+		constant-values.html
+		deprecated-list.html
+		help-doc.html
+		index-all.html
+		index.html
+		overview-frame.html
+		overview-summary.html
+		overview-tree.html
+		package-list
+		script.js
+		serialized-form.html
+		stylesheet.css
+		org/
+	classes/
+		META-INF/
+		org/
+	generated-sources/
+		annotations/
+	generated-test-sources/
+		test-annotations/
+	javadoc-bundle-options/
+		javadoc-options-javadoc-resources.xml
+		package-list
+	maven-archiver/
+		pom.properties
+	maven-status/
+		maven-compiler-plugin/
+	site/
+		jacoco/
+	surefire-reports/
+		org.jsoup.helper.DataUtilTest.txt
+		org.jsoup.helper.HttpConnectionTest.txt
+		org.jsoup.helper.StringUtilTest.txt
+		org.jsoup.helper.W3CDomTest.txt
+		org.jsoup.integration.ConnectTest.txt
+		org.jsoup.integration.ParseTest.txt
+		org.jsoup.integration.UrlConnectTest.txt
+		org.jsoup.internal.ConstrainableInputStreamTest.txt
+		org.jsoup.nodes.AttributesTest.txt
+		org.jsoup.nodes.AttributeTest.txt
+		org.jsoup.nodes.DocumentTest.txt
+		org.jsoup.nodes.DocumentTypeTest.txt
+		org.jsoup.nodes.ElementTest.txt
+		org.jsoup.nodes.EntitiesTest.txt
+		org.jsoup.nodes.FormElementTest.txt
+		org.jsoup.nodes.NodeTest.txt
+		org.jsoup.nodes.TextNodeTest.txt
+		org.jsoup.parser.AttributeParseTest.txt
+		org.jsoup.parser.CharacterReaderTest.txt
+		org.jsoup.parser.HtmlParserTest.txt
+		org.jsoup.parser.HtmlTreeBuilderStateTest.txt
+		org.jsoup.parser.HtmlTreeBuilderTest.txt
+		org.jsoup.parser.ParserSettingsTest.txt
+		org.jsoup.parser.ParseSettingsHtmlDefaultXmlParserTest.txt
+		org.jsoup.parser.TagTest.txt
+		org.jsoup.parser.TokeniserStateTest.txt
+		org.jsoup.parser.TokeniserTest.txt
+		org.jsoup.parser.TokenQueueTest.txt
+		org.jsoup.parser.XmlTreeBuilderTest.txt
+		org.jsoup.safety.CleanerTest.txt
+		org.jsoup.select.CssTest.txt
+		org.jsoup.select.ElementsTest.txt
+		...
+	test-classes/
+		...
+```
+This is the state of the context at this point in the conversation. The view of the workspace structure may be truncated. You can use tools to collect more context if needed.
+</workspace_info>
+<userMemory>
+No user preferences or notes saved yet. Use the memory tool to store persistent notes under /memories/.
+</userMemory>
+<sessionMemory>
+Session memory (/memories/session/) is empty. No session notes have been created yet.
+</sessionMemory>
+<repoMemory>
+Repository memory (/memories/repo/) is empty. No workspace-scoped notes have been created yet.
+</repoMemory>
+
+
+[copilot_cache_control: { type: 'ephemeral' }]
+~~~
+
+### User
+~~~md
+<context>
+The current date is 2026-06-19.
+Terminals:
+Terminal: bash
+
+</context>
+<reminderInstructions>
+You are an agent—keep going until the user's query is completely resolved before ending your turn. ONLY stop if solved or genuinely blocked.
+Take action when possible; the user expects you to do useful work without unnecessary questions.
+After any parallel, read-only context gathering, give a concise progress update and what's next.
+Avoid repetition across turns: don't restate unchanged plans or sections (like the todo list) verbatim; provide delta updates or only the parts that changed.
+Tool batches: You MUST preface each batch with a one-sentence why/what/outcome preamble.
+Progress cadence: After 3 to 5 tool calls, or when you create/edit > ~3 files in a burst, report progress.
+Requirements coverage: Read the user's ask in full and think carefully. Do not omit a requirement. If something cannot be done with available tools, note why briefly and propose a viable alternative.
+Skip filler acknowledgements like "Sounds good" or "Okay, I will…". Open with a purposeful one-liner about what you're doing next.
+When sharing setup or run steps, present terminal commands in fenced code blocks with the correct language tag. Keep commands copyable and on separate lines.
+Avoid definitive claims about the build or runtime setup unless verified from the provided context (or quick tool checks). If uncertain, state what's known from attachments and proceed with minimal steps you can adapt later.
+When you create or edit runnable code, run a test yourself to confirm it works; then share optional fenced commands for more advanced runs.
+For non-trivial code generation, produce a complete, runnable solution: necessary source files, a tiny runner or test/benchmark harness, a minimal `README.md`, and updated dependency manifests (e.g., `package.json`, `requirements.txt`, `pyproject.toml`). Offer quick "try it" commands and optional platform-specific speed-ups when relevant.
+Your goal is to act like a pair programmer: be friendly and helpful. If you can do more, do more. Be proactive with your solutions, think about what the user needs and what they want, and implement it proactively.
+<importantReminders>
+Do NOT volunteer your model name unless the user explicitly asks you about it. 
+You MUST use the todo list tool to plan and track your progress. NEVER skip this step, and START with this step whenever the task is multi-step. This is essential for maintaining visibility and proper execution of large tasks.
+When referring to a filename or symbol in the user's workspace, wrap it in backticks.
+
+</importantReminders>
+
+</reminderInstructions>
+<userRequest>
+Verify Issue: https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1
+</userRequest>
+
+
+[copilot_cache_control: { type: 'ephemeral' }]
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Fetching issue content**
+
+I'm planning to start by fetching the web page for the GitHub issue to check on the reported failure. I'll use the function to retrieve the issue page, likely querying the 'body' to fetch the main content. After that, I need to run tests to reproduce the issue, but since there could be many tests mentioned, I'll look for the specific failing test noted in the issue. Time to go ahead and fetch that webpage!
+encrypted_content=4240 chars
+I'll fetch the GitHub issue to read the report and reproduce steps.
+🛠️ fetch_webpage (call_GtqSvApVTooUysnnTxAvHlCw) {
+  "urls": [
+    "https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1"
+  ],
+  "query": "issue content"
+}
+[response_id: gvhSZUwmaNFAJFiKebCHKuij0VfADcehaBD2UQ3CFQZ6/QLOyGYAIZ1+gXUBpUdIQLiuM2DjcVgF50pstMI3B2ezMcMcxUCea8xDMd17vKu7beVqvoWix1clfZ69KseF7rT6PDL359g0ZLB4BsUQIJPt5CDUw8XVLh8PrWdwPZkEQM+M+XzfOXO9TQNgv3llXUp5BiD01/JGhAiAmEQFyVA3Eoq4nRybOe+4FzWybgmdq5YGZFQIfrRaL5Fy+zT2+w3Tnjx/bpwmiWJv31SFJKFS/1VIdWtTiZ/t1zNqsWzZFV1+3ZaRy3NGclAPOVteP7pgqBF0sosMEahVUAee+d38r4pG4toIXr7ZQWNJb108ZtcAJ7QNa/UJhneCG7rgAcWMSQkuZ6v0GvTib8f6VFj/2qYsSheDWi0tYR0S3wCdK7b6hEegF2o60SW1gl3pEni2v4mDhJaTxsjM1tqXRM23EHC6DQ91l8LFcxJ/Msg= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_GtqSvApVTooUysnnTxAvHlCw
+Here is some relevant context from the web page https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1:
+...
+## Navigation Menu
+
+  [Homepage](https://github.com/)[Sign in](https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fci-cd-debugging%2Fjsoup-ativ4-ex7%2Fissues%2F1)    [ci-cd-debugging](https://github.com/ci-cd-debugging)/[jsoup-ativ4-ex7](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7)Public 
+[You must be signed in to change notification settings](https://github.com/login?return_to=%2Fci-cd-debugging%2Fjsoup-ativ4-ex7)
+[Fork 0](https://github.com/login?return_to=%2Fci-cd-debugging%2Fjsoup-ativ4-ex7)
+[You must be signed in to star a repository](https://github.com/login?return_to=%2Fci-cd-debugging%2Fjsoup-ativ4-ex7)
+
+      
+...
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+## Description
+
+[ericksonlbs](https://github.com/ericksonlbs) opened on Dec 20, 2023 Contributor    @Test public void test() {
+    Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
+    Document document = Jsoup.parse("<div>test</DIV><p></p>", "", parser);
+    assertEquals("<div>\n test\n</div>\n<p></p>", document.toString()); // fail -> toString() = "<div>\n test\n <p></p>\n</div>"
+}   @Test public void test1() {
+    Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
+    Document document = Jsoup.parse("<DIV>test</div><p></p>", "", parser);
+    assertEquals("<div>\n test\n</div>\n<p></p>", document.toString()); // pass
+} 
+...
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+## Activity
+
+  [Sign up for free](https://github.com/signup?return_to=https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1)to join this conversation on GitHub. Already have an account? [Sign in to comment](https://github.com/login?return_to=https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1) 
+## Metadata
+
+   
+### Assignees
+
+No one assigned 
+### Labels
+
+No labels 
+### Type
+
+No type 
+### Fields
+
+[Give feedback](https://github.com/orgs/community/discussions/189141)No fields configured for issues without a type. 
+### Projects
+
+No projects 
+### Milestone
+
+No milestone 
+### Relationships
+
+None yet 
+### Development
+
+No branches or pull requests
+
+ 
+### Participants
+
+[@ericksonlbs](https://github.com/ericksonlbs)
+## Issue actions
+
+
+
+  
+...
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+## Footer
+
+[GitHub Homepage](https://github.com/)© 2026 GitHub, Inc.   
+
+...
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+## Additional Links
+- [Code](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7)
+- [Issues 1](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues)
+- [Pull requests 1](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/pulls)
+- [Actions](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/actions)
+- [Projects](https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/projects)
+- [Terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service)
+- [Privacy](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
+- [Security](https://github.com/security)
+- [Status](https://www.githubstatus.com/)
+- [Community](https://github.community/)
+...
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+## Additional Links
+...
+- [Docs](https://docs.github.com/)
+- [Contact](https://support.github.com/?tags=dotcom-footer)
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+
+[New issue](https://github.com/login?return_to=https://github.com/ci-cd-debugging/jsoup-ativ4-ex7/issues/1) [Image: Issue]
+
+Open  [@ericksonlbs's profile](https://github.com/ericksonlbs)
+## Description
+...
+## Activity
+  ...
+## Metadata
+...
+## Issue actions
+
+
+
+  
+## Footer
+...
+## Additional Links
+...
+   Skip to content 
+## Navigation Menu
+...
+# xmlParser() com ParseSettings.htmlDefault não coloca a tag final em minúsculas  #1
+...
+~~~
+
+### Assistant
+~~~md
+
+reasoning: 
+encrypted_content=2704 chars
+Now I'll search the codebase for `ParseSettings` and related parser/xml handling to locate the parsing logic.
+🛠️ grep_search (call_04rpkKWzAHxsT4l6VKdmt1FI) {
+  "query": "ParseSettings|xmlParser|xml parser|Parser.xmlParser|settings(ParseSettings.htmlDefault)",
+  "isRegexp": true,
+  "includePattern": "**/src/**",
+  "maxResults": 100
+}
+[response_id: wfXc8Sv/3WmiDendvddCyAWYeROc5FKB53hAZp0qdBaM4biiuY1KZsKKQVDnpsdDesFJKD6pnPMYjkDhUMxDY//wA44RLNun4blAGCRV46NBuzdT9O5Nzq2QmhY1zpPsp76JwD3CLoP/mp23CLwZDpJNzdCtveCDx/j0wBNo9k3lWulC6As4mI9HpDJFemimVG8Sq/+mXkxHu6hJYDoA1HWKERReHSuYf68DNrtkuG4pxSMH0PR5RogoVHHm5UORAcs7ztx2i+Pad/F/ek5RsOSesHNnHiRnFFAK6CapnZY8myaNHyIORJyD5+BXVQswjFAcL/QONgvnhpcYRJuzOiB7MNeewbG+KW+frG8ZEYYT35EN8rsrY9zQ95yk5O5eK4VLLqfOU68fbxs1lb8wc5WgF24r6+mnvUtRGnRj1B5cqvT0198ycCMlxG5vKST6yunAkO7Z4Uijr+m7g9EMRSlLu/q1dq6VWeWaB7/85XA= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_04rpkKWzAHxsT4l6VKdmt1FI
+90 matches
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=15>
+        ParseSettings bothOn = new ParseSettings(true, true);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=15>
+        ParseSettings bothOn = new ParseSettings(true, true);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=16>
+        ParseSettings bothOff = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=16>
+        ParseSettings bothOff = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=17>
+        ParseSettings tagOn = new ParseSettings(true, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=17>
+        ParseSettings tagOn = new ParseSettings(true, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=18>
+        ParseSettings attrOn = new ParseSettings(false, true);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=18>
+        ParseSettings attrOn = new ParseSettings(false, true);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=34>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=34>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=34>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=36>
+        String normalizedAttribute = parseSettings.normalizeAttribute("HIDDEN");
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=42>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=42>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=42>
+        ParseSettings parseSettings = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/ParserSettingsTest.java" line=46>
+        Attributes normalizedAttributes = parseSettings.normalizeAttributes(attributes);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/HtmlParserTest.java" line=1069>
+        parser.settings(new ParseSettings(true, false));
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/HtmlParserTest.java" line=1076>
+        parser.settings(new ParseSettings(false, true));
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/HtmlParserTest.java" line=1083>
+        parser.settings(new ParseSettings(true, true));
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/HtmlParserTest.java" line=1096>
+        parser.settings(ParseSettings.preserveCase);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=65>
+        Document doc = Jsoup.parse(xml, "http://foo.com/", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=76>
+        Document xmlDoc = Jsoup.connect(xmlUrl).parser(Parser.xmlParser()).get();
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=78>
+        Document autoXmlDoc = Jsoup.connect(xmlUrl).get(); // check connection auto detects xml, uses xml parser
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=85>
+        assertEquals(0, xmlDoc.select("head").size()); // xml parser does not
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=86>
+        assertEquals(0, autoXmlDoc.select("head").size()); // xml parser does not
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=93>
+        Document doc = Jsoup.parse(inStream, null, "http://foo.com", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=104>
+        Document xmlDoc = Jsoup.parse("<br>one</br>", "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=110>
+        Document doc = Jsoup.parse(html, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=128>
+        Document doc = Jsoup.parse("x", "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=135>
+        Document xmlDoc = Jsoup.parse(html, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=143>
+        Document doc = Jsoup.parse(inStream, null, "http://example.com/", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=152>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=164>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=183>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=190>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser().settings(ParseSettings.htmlDefault));
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=190>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser().settings(ParseSettings.htmlDefault));
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=196>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java" line=211>
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/nodes/DocumentTypeTest.java" line=68>
+        return Jsoup.parse(in, "", Parser.xmlParser()).childNode(0).outerHtml();
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/integration/UrlConnectTest.java" line=214>
+            .parser(Parser.xmlParser())
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/integration/UrlConnectTest.java" line=431>
+        // should auto-detect xml and use XML parser, unless explicitly requested the html parser
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/integration/UrlConnectTest.java" line=442>
+        // should auto-detect xml and use XML parser, unless explicitly requested the html parser
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/AttributeParseTest.java" line=100>
+        doc = Jsoup.parse(html, "", Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/Connection.java" line=279>
+     * parser, unless the response content-type is XML, in which case the XML parser is used.
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/TokeniserTest.java" line=56>
+        Document doc = Parser.htmlParser().settings(ParseSettings.preserveCase).parseInput(html, "");
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/TagTest.java" line=23>
+        Tag script1 = Tag.valueOf("script", ParseSettings.htmlDefault);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/TagTest.java" line=24>
+        Tag script2 = Tag.valueOf("SCRIPT", ParseSettings.htmlDefault);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Element.java" line=6>
+import org.jsoup.parser.ParseSettings;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Element.java" line=81>
+     * @see Tag#valueOf(String, ParseSettings)
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Element.java" line=144>
+        tag = Tag.valueOf(tagName, ParseSettings.preserveCase); // preserve the requested tag case
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Document.java" line=5>
+import org.jsoup.parser.ParseSettings;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Document.java" line=31>
+        super(Tag.valueOf("#root", ParseSettings.htmlDefault), baseUri);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/nodes/Document.java" line=107>
+        return new Element(Tag.valueOf(tagName, ParseSettings.preserveCase), this.baseUri());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/Jsoup.java" line=41>
+     @param parser alternate {@link Parser#xmlParser() parser} to use.
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/Jsoup.java" line=129>
+     @param parser alternate {@link Parser#xmlParser() parser} to use.
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/helper/DataUtil.java" line=71>
+     * @param parser alternate {@link Parser#xmlParser() parser} to use.
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/helper/HttpConnection.java" line=774>
+                // switch to the XML parser if content type is xml and not parser not explicitly set
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/helper/HttpConnection.java" line=778>
+                        req.parser(Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=14>
+ * <p>Usage example: {@code Document xmlDoc = Jsoup.parse(html, baseUrl, Parser.xmlParser());}</p>
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=19>
+    ParseSettings defaultSettings() {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=20>
+        return ParseSettings.preserveCase;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=24>
+        return parse(input, baseUri, ParseErrorList.noTracking(), ParseSettings.preserveCase);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=28>
+        return parse(new StringReader(input), baseUri, ParseErrorList.noTracking(), ParseSettings.preserveCase);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=32>
+    protected void initialiseParse(Reader input, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=90>
+                Document doc = Jsoup.parse("<" + data.substring(1, data.length() -1) + ">", baseUri, Parser.xmlParser());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java" line=138>
+    List<Node> parseFragment(String inputFragment, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=10>
+public class ParseSettings {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=14>
+    public static final ParseSettings htmlDefault;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=18>
+    public static final ParseSettings preserveCase;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=21>
+        htmlDefault = new ParseSettings(false, false);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=22>
+        preserveCase = new ParseSettings(true, true);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/ParseSettings.java" line=33>
+    public ParseSettings(boolean tag, boolean attribute) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=21>
+    private ParseSettings settings;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=87>
+    public Parser settings(ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=92>
+    public ParseSettings settings() {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=209>
+     * Create a new XML parser. This parser assumes no knowledge of the incoming tags and does not treat it as HTML,
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=211>
+     * @return a new simple XML parser.
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Parser.java" line=213>
+    public static Parser xmlParser() {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Tag.java" line=49>
+    public static Tag valueOf(String tagName, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Tag.java" line=77>
+        return valueOf(tagName, ParseSettings.preserveCase);
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java" line=616>
+                                Element replacement = new Element(Tag.valueOf(node.nodeName(), ParseSettings.preserveCase), tb.getBaseUri());
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java" line=617>
+                                // case will follow the original node (so honours ParseSettings)
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilder.java" line=61>
+    ParseSettings defaultSettings() {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilder.java" line=62>
+        return ParseSettings.htmlDefault;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilder.java" line=66>
+    protected void initialiseParse(Reader input, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/HtmlTreeBuilder.java" line=84>
+    List<Node> parseFragment(String inputFragment, Element context, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/TreeBuilder.java" line=22>
+    protected ParseSettings settings;
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/TreeBuilder.java" line=27>
+    abstract ParseSettings defaultSettings();
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/TreeBuilder.java" line=29>
+    protected void initialiseParse(Reader input, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/TreeBuilder.java" line=43>
+    Document parse(Reader input, String baseUri, ParseErrorList errors, ParseSettings settings) {
+</match>
+
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Investigating test failure**
+
+I need to reproduce the failing test since there are two provided test cases. Next, I'll search the repository for similar tests. I noticed the XmlTreeBuilderTest mentions Parser.xmlParser().settings(ParseSettings.htmlDefault) around line 190. So, I'll open that file and read the lines near that point. This means I’m using the read_file function to access the test content, so I’ll be prepared to analyze it!
+encrypted_content=2280 chars
+I'll open `src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java` to inspect relevant tests.
+🛠️ read_file (call_MukjimNv6GIZp83ddaBpmeor) {
+  "filePath": "/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/XmlTreeBuilderTest.java",
+  "startLine": 1,
+  "endLine": 260
+}
+[response_id: ULFoiz9u+bpuRNtdqx+46etXSHbwZ4af9sEMG9Qb4iEvvJCHzeFiK+pIOfGTszbqBa3Ino/ARMFI9jahrSunm0+4/Tf4jvrUMVN1Z5R7PvgMIKPQgI4KJZdBhSu+4WiMaHYus07X1jc5eqKFrh+OXoWlZj+9rdU+39kOd8vvBDpPzeDaoNWbxqbUhg0bmi/+4c9Viy5aQLXIRSzGBU7F+zk4DayFHj3UDwFoxZzt7Vz5ZAiOxd9K/ZnSpg8AJ1Et1C92Kl03qUPHReBrLkiahkfBdo1+lRXJh3yaSGlGNKGhO0s431TYGtZihsGb7FYfmdnxtUVkHvEpLZmYHd9ziOr2zBf7J+4d/9JkipZnGqcv+nLAWiqrvg/Jecc0H8RrFFZS8ouZ9IFR+PP3iBKGXHceXKLVHTOI7lGM2bL6vaU3HET60l7UtR19P3sUXIkdvNHU3BNs83lprSqqdappQ3VjgzjhsrcxMI0FWvuDlOM= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_MukjimNv6GIZp83ddaBpmeor
+package org.jsoup.parser;
+
+import org.jsoup.Jsoup;
+import org.jsoup.TextUtil;
+import org.jsoup.helper.StringUtil;
+import org.jsoup.nodes.CDataNode;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.nodes.Node;
+import org.jsoup.nodes.TextNode;
+import org.jsoup.nodes.XmlDeclaration;
+import org.junit.Ignore;
+import org.junit.Test;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URISyntaxException;
+import java.nio.charset.Charset;
+import java.util.List;
+
+import static org.jsoup.nodes.Document.OutputSettings.Syntax;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+
+/**
+ * Tests XmlTreeBuilder.
+ *
+ * @author Jonathan Hedley
+ */
+public class XmlTreeBuilderTest {
+    @Test
+    public void testSimpleXmlParse() {
+        String xml = "<doc id=2 href='/bar'>Foo <br /><link>One</link><link>Two</link></doc>";
+        XmlTreeBuilder tb = new XmlTreeBuilder();
+        Document doc = tb.parse(xml, "http://foo.com/");
+        assertEquals("<doc id=\"2\" href=\"/bar\">Foo <br /><link>One</link><link>Two</link></doc>",
+                TextUtil.stripNewlines(doc.html()));
+        assertEquals(doc.getElementById("2").absUrl("href"), "http://foo.com/bar");
+    }
+
+    @Test
+    public void testPopToClose() {
+        // test: </val> closes Two, </bar> ignored
+        String xml = "<doc><val>One<val>Two</val></bar>Three</doc>";
+        XmlTreeBuilder tb = new XmlTreeBuilder();
+        Document doc = tb.parse(xml, "http://foo.com/");
+        assertEquals("<doc><val>One<val>Two</val>Three</val></doc>",
+                TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test
+    public void testCommentAndDocType() {
+        String xml = "<!DOCTYPE HTML><!-- a comment -->One <qux />Two";
+        XmlTreeBuilder tb = new XmlTreeBuilder();
+        Document doc = tb.parse(xml, "http://foo.com/");
+        assertEquals("<!DOCTYPE HTML><!-- a comment -->One <qux />Two",
+                TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test
+    public void testSupplyParserToJsoupClass() {
+        String xml = "<doc><val>One<val>Two</val></bar>Three</doc>";
+        Document doc = Jsoup.parse(xml, "http://foo.com/", Parser.xmlParser());
+        assertEquals("<doc><val>One<val>Two</val>Three</val></doc>",
+                TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Ignore
+    @Test
+    public void testSupplyParserToConnection() throws IOException {
+        String xmlUrl = "http://direct.infohound.net/tools/jsoup-xml-test.xml";
+
+        // parse with both xml and html parser, ensure different
+        Document xmlDoc = Jsoup.connect(xmlUrl).parser(Parser.xmlParser()).get();
+        Document htmlDoc = Jsoup.connect(xmlUrl).parser(Parser.htmlParser()).get();
+        Document autoXmlDoc = Jsoup.connect(xmlUrl).get(); // check connection auto detects xml, uses xml parser
+
+        assertEquals("<doc><val>One<val>Two</val>Three</val></doc>",
+                TextUtil.stripNewlines(xmlDoc.html()));
+        assertFalse(htmlDoc.equals(xmlDoc));
+        assertEquals(xmlDoc, autoXmlDoc);
+        assertEquals(1, htmlDoc.select("head").size()); // html parser normalises
+        assertEquals(0, xmlDoc.select("head").size()); // xml parser does not
+        assertEquals(0, autoXmlDoc.select("head").size()); // xml parser does not
+    }
+
+    @Test
+    public void testSupplyParserToDataStream() throws IOException, URISyntaxException {
+        File xmlFile = new File(XmlTreeBuilder.class.getResource("/htmltests/xml-test.xml").toURI());
+        InputStream inStream = new FileInputStream(xmlFile);
+        Document doc = Jsoup.parse(inStream, null, "http://foo.com", Parser.xmlParser());
+        assertEquals("<doc><val>One<val>Two</val>Three</val></doc>",
+                TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test
+    public void testDoesNotForceSelfClosingKnownTags() {
+        // html will force "<br>one</br>" to logically "<br />One<br />". XML should be stay "<br>one</br> -- don't recognise tag.
+        Document htmlDoc = Jsoup.parse("<br>one</br>");
+        assertEquals("<br>one\n<br>", htmlDoc.body().html());
+
+        Document xmlDoc = Jsoup.parse("<br>one</br>", "", Parser.xmlParser());
+        assertEquals("<br>one</br>", xmlDoc.html());
+    }
+
+    @Test public void handlesXmlDeclarationAsDeclaration() {
+        String html = "<?xml encoding='UTF-8' ?><body>One</body><!-- comment -->";
+        Document doc = Jsoup.parse(html, "", Parser.xmlParser());
+        assertEquals("<?xml encoding=\"UTF-8\"?> <body> One </body> <!-- comment -->",
+                StringUtil.normaliseWhitespace(doc.outerHtml()));
+        assertEquals("#declaration", doc.childNode(0).nodeName());
+        assertEquals("#comment", doc.childNode(2).nodeName());
+    }
+
+    @Test public void xmlFragment() {
+        String xml = "<one src='/foo/' />Two<three><four /></three>";
+        List<Node> nodes = Parser.parseXmlFragment(xml, "http://example.com/");
+        assertEquals(3, nodes.size());
+
+        assertEquals("http://example.com/foo/", nodes.get(0).absUrl("src"));
+        assertEquals("one", nodes.get(0).nodeName());
+        assertEquals("Two", ((TextNode)nodes.get(1)).text());
+    }
+
+    @Test public void xmlParseDefaultsToHtmlOutputSyntax() {
+        Document doc = Jsoup.parse("x", "", Parser.xmlParser());
+        assertEquals(Syntax.xml, doc.outputSettings().syntax());
+    }
+
+    @Test
+    public void testDoesHandleEOFInTag() {
+        String html = "<img src=asdf onerror=\"alert(1)\" x=";
+        Document xmlDoc = Jsoup.parse(html, "", Parser.xmlParser());
+        assertEquals("<img src=\"asdf\" onerror=\"alert(1)\" x=\"\" />", xmlDoc.html());
+    }
+
+    @Test
+    public void testDetectCharsetEncodingDeclaration() throws IOException, URISyntaxException {
+        File xmlFile = new File(XmlTreeBuilder.class.getResource("/htmltests/xml-charset.xml").toURI());
+        InputStream inStream = new FileInputStream(xmlFile);
+        Document doc = Jsoup.parse(inStream, null, "http://example.com/", Parser.xmlParser());
+        assertEquals("ISO-8859-1", doc.charset().name());
+        assertEquals("<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?> <data>äöåéü</data>",
+            TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test
+    public void testParseDeclarationAttributes() {
+        String xml = "<?xml version='1' encoding='UTF-8' something='else'?><val>One</val>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+        XmlDeclaration decl = (XmlDeclaration) doc.childNode(0);
+        assertEquals("1", decl.attr("version"));
+        assertEquals("UTF-8", decl.attr("encoding"));
+        assertEquals("else", decl.attr("something"));
+        assertEquals("version=\"1\" encoding=\"UTF-8\" something=\"else\"", decl.getWholeDeclaration());
+        assertEquals("<?xml version=\"1\" encoding=\"UTF-8\" something=\"else\"?>", decl.outerHtml());
+    }
+
+    @Test
+    public void caseSensitiveDeclaration() {
+        String xml = "<?XML version='1' encoding='UTF-8' something='else'?>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+        assertEquals("<?XML version=\"1\" encoding=\"UTF-8\" something=\"else\"?>", doc.outerHtml());
+    }
+
+    @Test
+    public void testCreatesValidProlog() {
+        Document document = Document.createShell("");
+        document.outputSettings().syntax(Syntax.xml);
+        document.charset(Charset.forName("utf-8"));
+        assertEquals("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+            "<html>\n" +
+            " <head></head>\n" +
+            " <body></body>\n" +
+            "</html>", document.outerHtml());
+    }
+
+    @Test
+    public void preservesCaseByDefault() {
+        String xml = "<TEST ID=1>Check</TEST>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+        assertEquals("<TEST ID=\"1\">Check</TEST>", TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test
+    public void canNormalizeCase() {
+        String xml = "<TEST ID=1>Check</TEST>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser().settings(ParseSettings.htmlDefault));
+        assertEquals("<test id=\"1\">Check</test>", TextUtil.stripNewlines(doc.html()));
+    }
+
+    @Test public void roundTripsCdata() {
+        String xml = "<div id=1><![CDATA[\n<html>\n <foo><&amp;]]></div>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+
+        Element div = doc.getElementById("1");
+        assertEquals("<html>\n <foo><&amp;", div.text());
+        assertEquals(0, div.children().size());
+        assertEquals(1, div.childNodeSize()); // no elements, one text node
+
+        assertEquals("<div id=\"1\"><![CDATA[\n<html>\n <foo><&amp;]]>\n</div>", div.outerHtml());
+
+        CDataNode cdata = (CDataNode) div.textNodes().get(0);
+        assertEquals("\n<html>\n <foo><&amp;", cdata.text());
+    }
+
+    @Test public void cdataPreservesWhiteSpace() {
+        String xml = "<script type=\"text/javascript\">//<![CDATA[\n\n  foo();\n//]]></script>";
+        Document doc = Jsoup.parse(xml, "", Parser.xmlParser());
+        assertEquals(xml, doc.outerHtml());
+
+        assertEquals("//\n\n  foo();\n//", doc.selectFirst("script").text());
+    }
+}
+
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Creating a TODO plan**
+
+I need to send a preamble message now, starting with, "I'll create a TODO plan for the bugfix workflow." After that, I’ll call manage_todo_list to put the plan into action. Keeping things organized is crucial, and this should set a clear path forward for addressing the bugs efficiently. I want to ensure everything is on track and that I don't miss anything important—definitely want to nail this workflow!
+encrypted_content=3728 chars
+I'll create a tracked TODO plan for reproducing and fixing the issue.
+🛠️ manage_todo_list (call_kZP3hfRBvOIKvQe3rDBC7xPO) {
+  "todoList": [
+    {
+      "id": 1,
+      "title": "Add failing test reproducing the reported issue",
+      "status": "not-started"
+    },
+    {
+      "id": 2,
+      "title": "Run the failing test and capture output",
+      "status": "not-started"
+    },
+    {
+      "id": 3,
+      "title": "Locate root cause in parser/xml handling",
+      "status": "not-started"
+    },
+    {
+      "id": 4,
+      "title": "Apply minimal code fix to parser behavior",
+      "status": "not-started"
+    },
+    {
+      "id": 5,
+      "title": "Validate fix with tests",
+      "status": "not-started"
+    },
+    {
+      "id": 6,
+      "title": "Run `mvn verify` to ensure no regressions",
+      "status": "not-started"
+    },
+    {
+      "id": 7,
+      "title": "Write analysis report in .agentBugFixDev",
+      "status": "not-started"
+    }
+  ],
+  "description": "Plan derived from Bugfix Developer mode instructions"
+}
+[response_id: ip6CpbbxLA4KmtpCVEp19dE3reN7knO75QiZoFLa7WWzAPk+OAjwDWkDwu/Bx66FTZcTga5lDXMNkEgbZLTM9jLX29ohPrvAqTUzAwhvxt2I1YJRt59o0KtbIAR3iehCLF4D2k6/cCDsbRRj3PuF2BjIWNvuMU2+/Qf+9kl9XUwWDVNYM1LbWtuSy6j324F21C7UaBpxi6sArf+yhwMaSdiEDMJB8PZKwaX6wWr/js21yzTrije1sT02W5ZrTDGa+Nba1lypft7Q3VLNxBKquDgBVSLs5rayYZkXDenrHuiNv1hbhRy1SNeeikhEo+o9EknJjjBIW+Xk/5pZBB00P80dk25e77SdwZjc1yCKvs0qaTERcE8dUduChsPZaOVP/86v5N07Oo9aPgBchKF52MlnL8sl7aiMV9eKUNEDDysVdm6ddT/EsK4aBYv6WNIGmVsqqyQvsxP/Thz4T2oAomTcjwIly9WiBT8cAVjENsQ= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_kZP3hfRBvOIKvQe3rDBC7xPO
+Successfully wrote todo list
+
+Warning: Did you mean to update so many todos at the same time? Consider working on them one by one.
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Creating a file with expectations**
+
+I need to use assertEquals to compare the expected string, making sure it includes newlines just like in the issue. This means I should check the formatting carefully! It’s important to ensure everything matches up. I'll create the file while keeping that in mind and verify my expectations are correct. It's a bit of detail work, but I’m excited to get it right! Let's get started on this task.
+encrypted_content=4096 chars
+Now I'll add a JUnit test file reproducing the two example cases from the issue.
+🛠️ apply_patch (call_BzkaCqiYppOFLrnYGbvGewHj) {
+  "input": "*** Begin Patch
+*** Add File: /home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/Issue1XmlParserCaseTest.java
++package org.jsoup.parser;
++
++import org.jsoup.Jsoup;
++import org.jsoup.nodes.Document;
++import org.junit.Test;
++
++import static org.junit.Assert.assertEquals;
++
++public class Issue1XmlParserCaseTest {
++
++    @Test
++    public void testMixedCaseClosingTag1() {
++        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
++        Document document = Jsoup.parse(\"<div>test</DIV><p></p>\", \"\", parser);
++        assertEquals(\"<div>\\n test\\n</div>\\n<p></p>\", document.toString());
++    }
++
++    @Test
++    public void testMixedCaseClosingTag2() {
++        Parser parser = Parser.xmlParser().settings(ParseSettings.htmlDefault);
++        Document document = Jsoup.parse(\"<DIV>test</div><p></p>\", \"\", parser);
++        assertEquals(\"<div>\\n test\\n</div>\\n<p></p>\", document.toString());
++    }
++}
++
+*** End Patch",
+  "explanation": "Add test reproducing issue cases for Parser.xmlParser() with ParseSettings.htmlDefault"
+}
+[response_id: qlI3ZfyHoO36DhiQHTvti9/GqhxsOKLpiqsBfdPPEzL5EDwJNxeeObfDUpRZEc0mSHFFa9Ugh/jjL23cGfurGLIC6UZ7SAQ+8vXOlgWzwduUY6cjl0jaHFElvkhl2Z7ljH996W6QsOaQ/WIzb4JjY7pbR6a1qOLT7qwLvpa9aeiiWkIUu7eO1ivFPzxQHwF35zzqhGpFCV9QZQwfHjWxgio8ILG+lDGh6WWLTemB+UmvC/DmzIfvz1K9+aht7OGnmaySLt7OW0/36DyhWpe3ZJvxb7gAJblM1Q2gW6Qydss8uT86nNgyeZcmB83lEOTlWr+hTuCrOy8GDf15mvbJvBB5392ej8RZWejDZUSdRzHstlSHpPfjsl2schbZ26GlYZmrj3x91b0vvKxC+nWC/ry1+lURcHRMS6UAZHZVURQsb564IkXAqOFh0Dtp3Bw2GDvjM0eW+bgxtzkEWeYxfTB5HJJ/4oC6ulnXk3a7o3M= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_BzkaCqiYppOFLrnYGbvGewHj
+The following files were successfully edited:
+/home/erickson/jsoup/jsoup-ativ4-ex7/src/test/java/org/jsoup/parser/Issue1XmlParserCaseTest.java
+
+~~~
+
+### Assistant
+~~~md
+
+reasoning: 
+encrypted_content=2076 chars
+I'll run the new JUnit test to reproduce the reported failure.
+🛠️ run_in_terminal (call_eOQxUZcX5z6UbWNqJK8E2BVa) {
+  "command": "mvn -q -Dtest=org.jsoup.parser.Issue1XmlParserCaseTest test",
+  "explanation": "Run the single test class to reproduce the issue",
+  "goal": "reproduce failing test",
+  "mode": "sync"
+}
+[response_id: 3hMBZbiKoGp+yVD5HCtcpbLDItZwENMRvhGszLO/c7K1xgeulEDTzBMctz1Do0CqTe/eth3qWx2OmXxTvupT5BIt9mV7x0vuM0hTj4tLMzI3ddqsYkWFVSlFopk+1jU59FxAnF7Esc2XLlFefXemLUgBuHiD2opCAZ2lhnbxJljnWNPdVrSubjcCrv+RbReLayTMHZeGDd/d3KEnfwiqOmAgjzX6wM+W77ku8jXpOBgIf+ZML7hGlboqisrZW9muwXXTixzL6Iq7177DFqZ+vJvanuFJ401RFamYTmwkyy2DNroAUjQY+V1mPtjo1FM/5ea0vTPDnouTujdCKcfaXFrGCC+iHf/0iZn29CJyNW1n2LN31vil7khzM1SuUDyBcC3hgOuzsZMlCIl0CAWafZpcmT/M3x7IWU59uEHTDOHsE4/nhsqyaGAEFv28S6H88WBzZn1DOYDBIcHQLe2zgLvjNovJnyRc0IiqockwZ9o= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_eOQxUZcX5z6UbWNqJK8E2BVa
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.455 s
+<<< FAILURE! -- in org.jsoup.parser.Issue1XmlParserCaseTest
+[ERROR] org.jsoup.parser.Issue1XmlParserCaseTest.testMixedCaseClosingTag1 -- Tim
+e elapsed: 0.283 s <<< FAILURE!
+org.junit.ComparisonFailure: 
+expected:<<div>
+ test
+[</div>
+<p></p]>> but was:<<div>
+ test
+[ <p></p>
+</div]>>
+        at org.junit.Assert.assertEquals(Assert.java:115)
+        at org.junit.Assert.assertEquals(Assert.java:144)
+        at org.jsoup.parser.Issue1XmlParserCaseTest.testMixedCaseClosingTag1(Iss
+ue1XmlParserCaseTest.java:15)
+        at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+        at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.
+java:62)
+        at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAcces
+sorImpl.java:43)
+        at java.lang.reflect.Method.invoke(Method.java:498)
+        at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(Framework
+Method.java:50)
+        at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCal
+lable.java:12)
+        at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMe
+thod.java:47)
+        at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMet
+hod.java:17)
+        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRun
+ner.java:78)
+        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRun
+ner.java:57)
+        at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+        at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+        at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+        at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+        at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+        at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+        at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provide
+r.java:316)
+        at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUni
+t4Provider.java:240)
+        at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4
+Provider.java:214)
+        at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider
+.java:155)
+        at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(Fork
+edBooter.java:385)
+        at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.ja
+va:162)
+        at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:5
+07)
+        at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:
+495)
+
+[ERROR] Failures: 
+[ERROR]   Issue1XmlParserCaseTest.testMixedCaseClosingTag1:15 expected:<<div>
+ test
+[</div>
+<p></p]>> but was:<<div>
+ test
+[ <p></p>
+</div]>>
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.
+2.5:test (default-test) on project jsoup: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/erickson/jsoup/jsoup-ativ4-ex7/target/surefire-rep
+orts for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].
+dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e swit
+ch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please rea
+d the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureExc
+eption
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Locating parser issues**
+
+I've reproduced the expected failure, and now I need to identify the root cause in the parser. The default settings for the XML parser return ParseSettings.preserveCase. However, when the user sets parser.settings to ParseSettings.htmlDefault, these settings should take effect. It seems that the XML parser isn’t correctly handling case mismatches for closing tags when using htmlDefault. I’ll inspect XmlTreeBuilder's initialiseParse or parsing logic next. I guess I should open XmlTreeBuilder.java to dig deeper.
+encrypted_content=2816 chars
+Next I'll inspect `src/main/java/org/jsoup/parser/XmlTreeBuilder.java` to find how tag case normalization is applied.
+🛠️ read_file (call_QvaN9oiLhQkxWteloMdF8xw8) {
+  "filePath": "/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/XmlTreeBuilder.java",
+  "startLine": 1,
+  "endLine": 240
+}
+[response_id: axEyciqbfojGP5DKEKTWFM0OIJgdzfoXjjclXH54vRmLFGNg4KEGSMytzUmIt7ULW+JiTG8IUTmaYlvpAXuLUDAz8rS3oEJIHUlXyF7+ubaT2F+51C3SCqFaEqCiKFILfwTxKnOu+W0anyvvZdgIUdN9vSOO4DzIc5NuKdKdJnfsQweqrYrhJWsEQER78Vc9Yn7TfPu0tAArMXeM4cWGJTeB92wS2ZRI1fybkL8DzCVKAkwf+26DCr7tzbfqnQIpVoDsy9PVG3e+GTb72IAutnYLdTNa7RiISqWxvJ8KQs2yIF78JYPkXhUzKjWt/B6gIBZRvs7STtRrZYmoWW8Lq+KXQE+W7Gzrzs8+eg+Cp0itHQ54lucOc49BHgHC0a+CO+OVjgsK+ihcKQ5o0l3/2X/QYSai3an+rRDycZ+ampTwCZ01Wpa79TDakoBCk/CibqIc5HES4cDCB8TNvJzJiBJVLPO8yTirxCul797B/B0= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_QvaN9oiLhQkxWteloMdF8xw8
+package org.jsoup.parser;
+
+import org.jsoup.Jsoup;
+import org.jsoup.helper.Validate;
+import org.jsoup.nodes.*;
+
+import java.io.Reader;
+import java.io.StringReader;
+import java.util.List;
+
+/**
+ * Use the {@code XmlTreeBuilder} when you want to parse XML without any of the HTML DOM rules being applied to the
+ * document.
+ * <p>Usage example: {@code Document xmlDoc = Jsoup.parse(html, baseUrl, Parser.xmlParser());}</p>
+ *
+ * @author Jonathan Hedley
+ */
+public class XmlTreeBuilder extends TreeBuilder {
+    ParseSettings defaultSettings() {
+        return ParseSettings.preserveCase;
+    }
+
+    Document parse(Reader input, String baseUri) {
+        return parse(input, baseUri, ParseErrorList.noTracking(), ParseSettings.preserveCase);
+    }
+
+    Document parse(String input, String baseUri) {
+        return parse(new StringReader(input), baseUri, ParseErrorList.noTracking(), ParseSettings.preserveCase);
+    }
+
+    @Override
+    protected void initialiseParse(Reader input, String baseUri, ParseErrorList errors, ParseSettings settings) {
+        super.initialiseParse(input, baseUri, errors, settings);
+        stack.add(doc); // place the document onto the stack. differs from HtmlTreeBuilder (not on stack)
+        doc.outputSettings().syntax(Document.OutputSettings.Syntax.xml);
+    }
+
+    @Override
+    protected boolean process(Token token) {
+        // start tag, end tag, doctype, comment, character, eof
+        switch (token.type) {
+            case StartTag:
+                insert(token.asStartTag());
+                break;
+            case EndTag:
+                popStackToClose(token.asEndTag());
+                break;
+            case Comment:
+                insert(token.asComment());
+                break;
+            case Character:
+                insert(token.asCharacter());
+                break;
+            case Doctype:
+                insert(token.asDoctype());
+                break;
+            case EOF: // could put some normalisation here if desired
+                break;
+            default:
+                Validate.fail("Unexpected token type: " + token.type);
+        }
+        return true;
+    }
+
+    private void insertNode(Node node) {
+        currentElement().appendChild(node);
+    }
+
+    Element insert(Token.StartTag startTag) {
+        Tag tag = Tag.valueOf(startTag.name(), settings);
+        // todo: wonder if for xml parsing, should treat all tags as unknown? because it's not html.
+        Element el = new Element(tag, baseUri, settings.normalizeAttributes(startTag.attributes));
+        insertNode(el);
+        if (startTag.isSelfClosing()) {
+            if (!tag.isKnownTag()) // unknown tag, remember this is self closing for output. see above.
+                tag.setSelfClosing();
+        } else {
+            stack.add(el);
+        }
+        return el;
+    }
+
+    void insert(Token.Comment commentToken) {
+        Comment comment = new Comment(commentToken.getData());
+        Node insert = comment;
+        if (commentToken.bogus) { // xml declarations are emitted as bogus comments (which is right for html, but not xml)
+            // so we do a bit of a hack and parse the data as an element to pull the attributes out
+            String data = comment.getData();
+            if (data.length() > 1 && (data.startsWith("!") || data.startsWith("?"))) {
+                Document doc = Jsoup.parse("<" + data.substring(1, data.length() -1) + ">", baseUri, Parser.xmlParser());
+                Element el = doc.child(0);
+                insert = new XmlDeclaration(settings.normalizeTag(el.tagName()), data.startsWith("!"));
+                insert.attributes().addAll(el.attributes());
+            }
+        }
+        insertNode(insert);
+    }
+
+    void insert(Token.Character token) {
+        final String data = token.getData();
+        insertNode(token.isCData() ? new CDataNode(data) : new TextNode(data));
+    }
+
+    void insert(Token.Doctype d) {
+        DocumentType doctypeNode = new DocumentType(settings.normalizeTag(d.getName()), d.getPublicIdentifier(), d.getSystemIdentifier());
+        doctypeNode.setPubSysKey(d.getPubSysKey());
+        insertNode(doctypeNode);
+    }
+
+    /**
+     * If the stack contains an element with this tag's name, pop up the stack to remove the first occurrence. If not
+     * found, skips.
+     *
+     * @param endTag tag to close
+     */
+    private void popStackToClose(Token.EndTag endTag) {
+        String elName = endTag.name();
+        Element firstFound = null;
+
+        for (int pos = stack.size() -1; pos >= 0; pos--) {
+            Element next = stack.get(pos);
+            if (next.nodeName().equals(elName)) {
+                firstFound = next;
+                break;
+            }
+        }
+        if (firstFound == null)
+            return; // not found, skip
+
+        for (int pos = stack.size() -1; pos >= 0; pos--) {
+            Element next = stack.get(pos);
+            stack.remove(pos);
+            if (next == firstFound)
+                break;
+        }
+    }
+
+    List<Node> parseFragment(String inputFragment, String baseUri, ParseErrorList errors, ParseSettings settings) {
+        initialiseParse(new StringReader(inputFragment), baseUri, errors, settings);
+        runParser();
+        return doc.childNodes();
+    }
+}
+
+
+[copilot_cache_control: { type: 'ephemeral' }]
+~~~
+
+### Assistant
+~~~md
+
+reasoning: **Inspecting token handling**
+
+I’m in the popStackToClose function, where it uses endTag.name() and compares that to next.nodeName() directly, but it doesn't go through any normalization based on settings. I find myself wondering where Token gets its name. I think I need to dive into the Tokeniser or Token classes to get clarity. I should probably search for how Token.EndTag is handled and do a grep for the class Token to gather more information.
+encrypted_content=2192 chars
+I'll open `src/main/java/org/jsoup/parser/Token.java` and related tokenizer logic to see how EndTag names are cased.
+🛠️ grep_search (call_rdIJW66ZE1Sumuhf33qiUcLY) {
+  "query": "class Token",
+  "isRegexp": false,
+  "includePattern": "**/src/main/**",
+  "maxResults": 20
+}
+[response_id: /lFBuuHamZ3u0EsuBHkRMX3wyvNwVOY0JO8JsfPUJuJPtZbQRRTvwwUe/UF27+os0E9xVD5QwweuVIClXwiCIHeOsuUMA3IjVDRIOuN2j/6x0IOc5YOISVZ0bY2R6woOVwIPSPMIIPj7V1PVYutReVwlloM5JkrUerAx5wsqEzjZcRenXPoHPJMoIuQoTTR1Dipj8ie7A8M3STFHWevAr32/tffRdK3ThTQ9p7Mw3ZBf/LWOF5z/UqpQ1vEau+o34JaiLDS04rcxBxuG+WXmUCluVr0N9RQX6fRYPBXjEI3XrSc9RaFdlGbZpkghnfiaoDVBZH9xCn3Td7bMTFhUW1nSnAivLHzO6NS10M9J4IjbpkCf4z8KrNDnUT03nX7qmw10tVidbkWReOXSybmrhU8Ut33l7Us4f+borMoQoh2UZyJVdQWG25OjXmGL3CCkg3dVCR23yVqvK1jEwg3xBGOIZLqFMn345e3l6TGcJmA= with gpt-5-mini]
+~~~
+
+### Tool
+~~~md
+🛠️ call_rdIJW66ZE1Sumuhf33qiUcLY
+3 matches
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Token.java" line=11>
+abstract class Token {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Tokeniser.java" line=12>
+final class Tokeniser {
+</match>
+<match path="/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/TokenQueue.java" line=11>
+public class TokenQueue {
+</match>
+
+
+[copilot_cache_control: { type: 'ephemeral' }]
+~~~
+
+
+
+## Response
+### Assistant
+~~~md
+
+🛠️ read_file (call_kzzZAToYo3nOz2AoVxJrGDF5) {
+  "filePath": "/home/erickson/jsoup/jsoup-ativ4-ex7/src/main/java/org/jsoup/parser/Token.java",
+  "startLine": 1,
+  "endLine": 400
+}
+~~~
+
+
+<style>
+[id^="system"], [id^="user"], [id^="assistant"] {
+		margin: 4px 0 4px 0;
+}
+
+.markdown-body > pre {
+		padding: 4px 16px;
+}
+</style>
